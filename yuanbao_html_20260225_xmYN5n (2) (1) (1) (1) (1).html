@@ -1,0 +1,1725 @@
+<yb_canvas
+
+uuid="2a1c6f73-9b8a-4a7d-bd21-5c8e9f1b3e5a"
+
+mversion="5"
+
+type="code"
+
+subtype="single">
+
+<title>随机点菜助手 - 中国美食大全版</title>
+
+<filename>random_food_selector_chinese.html</filename>
+
+<yb_code lang="html"><![CDATA[<!DOCTYPE html>
+
+<html lang="zh-CN">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>随机点菜助手 - 中国美食大全版</title>
+
+<style>
+
+{
+
+margin: 0;
+
+padding: 0;
+
+box-sizing: border-box;
+
+font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+
+}
+
+body {
+
+background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+
+color: #f0f0f0;
+
+min-height: 100vh;
+
+display: flex;
+
+flex-direction: column;
+
+align-items: center;
+
+padding: 20px;
+
+}
+.container {
+    max-width: 1400px;
+    width: 100%;
+    background-color: rgba(40, 40, 40, 0.95);
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.7);
+    padding: 30px;
+    margin-top: 20px;
+    border: 1px solid #444;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 3px solid #3498db;
+}
+
+h1 {
+    font-size: 2.8rem;
+    margin-bottom: 10px;
+    background: linear-gradient(to right, #3498db, #2ecc71, #e74c3c, #f1c40f);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+.subtitle {
+    color: #bdc3c7;
+    font-size: 1.2rem;
+    margin-top: 10px;
+}
+
+.controls-section {
+    background: rgba(50, 50, 50, 0.8);
+    border-radius: 15px;
+    padding: 25px;
+    margin-bottom: 30px;
+    border: 2px solid #444;
+}
+
+.main-controls {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+}
+
+.control-btn {
+    padding: 15px 35px;
+    border: none;
+    border-radius: 50px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    min-width: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.random-btn {
+    background: linear-gradient(135deg, #3498db, #2980b9);
+    color: white;
+}
+
+.random-btn:hover {
+    background: linear-gradient(135deg, #2980b9, #1f639b);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(52, 152, 219, 0.5);
+}
+
+.reset-btn {
+    background: linear-gradient(135deg, #e74c3c, #c0392b);
+    color: white;
+}
+
+.reset-btn:hover {
+    background: linear-gradient(135deg, #c0392b, #a93226);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(231, 76, 60, 0.5);
+}
+
+.result-box {
+    background: linear-gradient(135deg, #2c3e50, #34495e);
+    border-radius: 15px;
+    padding: 30px;
+    margin: 20px auto;
+    text-align: center;
+    border: 3px solid #2ecc71;
+    min-height: 180px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    max-width: 900px;
+    box-shadow: 0 10px 25px rgba(46, 204, 113, 0.2);
+}
+
+.result-title {
+    font-size: 1.6rem;
+    color: #2ecc71;
+    margin-bottom: 15px;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.result-food {
+    font-size: 2.8rem;
+    font-weight: bold;
+    color: #f1c40f;
+    margin: 20px 0;
+    text-shadow: 0 2px 12px rgba(241, 196, 15, 0.4);
+    min-height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 10px 20px;
+    border-radius: 10px;
+    background: rgba(0, 0, 0, 0.2);
+}
+
+.result-desc {
+    font-size: 1.2rem;
+    color: #ecf0f1;
+    line-height: 1.6;
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 10px;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 8px;
+}
+
+.result-placeholder {
+    font-size: 1.6rem;
+    color: #95a5a6;
+    font-style: italic;
+}
+
+.filter-section {
+    background: rgba(60, 60, 60, 0.8);
+    border-radius: 15px;
+    padding: 20px;
+    margin: 25px 0;
+}
+
+.filter-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.search-container {
+    flex: 1;
+    min-width: 300px;
+    max-width: 500px;
+    position: relative;
+}
+
+.search-input {
+    width: 100%;
+    padding: 14px 20px 14px 50px;
+    border-radius: 30px;
+    border: 2px solid #3498db;
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+.search-input:focus {
+    outline: none;
+    border-color: #2ecc71;
+    box-shadow: 0 0 15px rgba(46, 204, 113, 0.3);
+}
+
+.search-icon {
+    position: absolute;
+    left: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #95a5a6;
+    font-size: 1.2rem;
+}
+
+.category-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.category-tab {
+    padding: 10px 20px;
+    background: #444;
+    border: 2px solid transparent;
+    border-radius: 25px;
+    color: #ecf0f1;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.category-tab:hover {
+    background: #555;
+    transform: translateY(-2px);
+}
+
+.category-tab.active {
+    background: #3498db;
+    border-color: #2980b9;
+    box-shadow: 0 4px 12px rgba(52, 152, 219, 0.4);
+}
+
+.food-grid-container {
+    margin: 25px 0;
+}
+
+.grid-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding: 0 10px;
+}
+
+.grid-title {
+    font-size: 1.4rem;
+    color: #3498db;
+}
+
+.food-count {
+    font-size: 1rem;
+    color: #95a5a6;
+    background: rgba(52, 152, 219, 0.2);
+    padding: 5px 15px;
+    border-radius: 15px;
+}
+
+.food-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 20px;
+    max-height: 600px;
+    overflow-y: auto;
+    padding: 15px;
+    border-radius: 12px;
+    background: rgba(60, 60, 60, 0.5);
+    border: 2px solid #444;
+}
+
+.food-card {
+    background: linear-gradient(145deg, #3a3a3a, #2d2d2d);
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    transition: all 0.4s ease;
+    border: 2px solid transparent;
+    cursor: default;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.food-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.4);
+    border-color: #3498db;
+}
+
+.food-card.selected {
+    background: linear-gradient(145deg, #2c3e50, #34495e);
+    border-color: #e74c3c;
+    box-shadow: 0 0 25px rgba(231, 76, 60, 0.4);
+    transform: translateY(-5px);
+}
+
+.food-icon {
+    font-size: 3rem;
+    margin-bottom: 15px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.food-name {
+    font-weight: bold;
+    font-size: 1.2rem;
+    margin-bottom: 8px;
+    color: #ecf0f1;
+}
+
+.food-desc {
+    font-size: 0.95rem;
+    color: #bdc3c7;
+    line-height: 1.4;
+    margin-bottom: 10px;
+    min-height: 40px;
+}
+
+.food-category {
+    font-size: 0.85rem;
+    color: #2ecc71;
+    padding: 4px 12px;
+    background: rgba(46, 204, 113, 0.15);
+    border-radius: 12px;
+    display: inline-block;
+    border: 1px solid rgba(46, 204, 113, 0.3);
+}
+
+.stats-section {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin: 30px 0;
+}
+
+.stat-card {
+    background: linear-gradient(135deg, #34495e, #2c3e50);
+    border-radius: 15px;
+    padding: 25px;
+    text-align: center;
+    border: 2px solid #444;
+    transition: all 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+    border-color: #3498db;
+}
+
+.stat-value {
+    font-size: 2.2rem;
+    font-weight: bold;
+    color: #f1c40f;
+    margin-bottom: 10px;
+}
+
+.stat-label {
+    font-size: 1rem;
+    color: #bdc3c7;
+}
+
+.history-section {
+    margin-top: 40px;
+    padding-top: 25px;
+    border-top: 2px solid #444;
+}
+
+.history-title {
+    font-size: 1.5rem;
+    color: #3498db;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.history-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 15px;
+}
+
+.history-item {
+    background: linear-gradient(135deg, #3a3a3a, #2d2d2d);
+    padding: 12px 20px;
+    border-radius: 15px;
+    font-size: 0.95rem;
+    color: #ecf0f1;
+    text-align: center;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+.history-item:hover {
+    transform: translateY(-3px);
+    border-color: #3498db;
+}
+
+footer {
+    margin-top: 50px;
+    text-align: center;
+    color: #7f8c8d;
+    font-size: 0.9rem;
+    padding-top: 20px;
+    border-top: 2px solid #444;
+    width: 100%;
+}
+
+.shortcuts {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 15px;
+    flex-wrap: wrap;
+}
+
+.shortcut-key {
+    background: #444;
+    padding: 5px 12px;
+    border-radius: 8px;
+    font-family: monospace;
+    font-size: 0.9rem;
+    color: #f1c40f;
+}
+
+@keyframes highlight {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 1200px) {
+    .container {
+        padding: 25px;
+    }
+    
+    .food-grid {
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 20px;
+    }
+    
+    h1 {
+        font-size: 2.2rem;
+    }
+    
+    .main-controls {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .control-btn {
+        width: 100%;
+        max-width: 320px;
+    }
+    
+    .search-container {
+        min-width: 100%;
+    }
+    
+    .food-grid {
+        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    }
+    
+    .result-food {
+        font-size: 2.2rem;
+    }
+    
+    .stats-section {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    h1 {
+        font-size: 1.8rem;
+    }
+    
+    .food-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+    }
+    
+    .food-card {
+        padding: 15px;
+    }
+    
+    .food-icon {
+        font-size: 2.5rem;
+    }
+    
+    .result-food {
+        font-size: 1.8rem;
+    }
+    
+    .stats-section {
+        grid-template-columns: 1fr;
+    }
+    
+    .history-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+
+随机点菜助手 - 中国美食大全版
+
+告别选择困难，让美食选择变得简单有趣 | 包含超过600种中国各地美食，覆盖所有菜系和省份
+
+</header>
+<!-- 主控制区域 -->
+<div class="controls-section">
+    <div class="main-controls">
+        <button class="control-btn random-btn" id="randomBtn">
+            <i class="fas fa-random"></i> 随机点菜 (空格键)
+        </button>
+        <button class="control-btn reset-btn" id="resetBtn">
+            <i class="fas fa-redo"></i> 重新开始 (Ctrl+R)
+        </button>
+    </div>
+
+    <!-- 结果展示框 -->
+    <div class="result-box" id="resultSection">
+        <h2 class="result-title"><i class="fas fa-star"></i> 今日推荐</h2>
+        <div class="result-food" id="resultFood">
+            <div class="result-placeholder">点击"随机点菜"开始选择</div>
+        </div>
+        <p class="result-desc" id="resultDesc">随机选择一道美味的菜肴，解决您的选择困难症</p>
+    </div>
+</div>
+
+<!-- 统计信息 -->
+<div class="stats-section">
+    <div class="stat-card">
+        <div class="stat-value" id="totalFoods">0</div>
+        <div class="stat-label">菜品总数</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-value" id="selectedCount">0</div>
+        <div class="stat-label">已选择次数</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-value" id="uniqueSelected">0</div>
+        <div class="stat-label">不同菜品数</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-value" id="categoryCount">0</div>
+        <div class="stat-label">菜系分类</div>
+    </div>
+</div>
+
+<!-- 筛选区域 -->
+<div class="filter-section">
+    <div class="filter-header">
+        <div class="search-container">
+            <i class="fas fa-search search-icon"></i>
+            <input type="text" id="searchInput" class="search-input" placeholder="搜索菜品名称、描述或分类...">
+        </div>
+    </div>
+    <div class="category-tabs" id="categoryFilter">
+        <!-- 分类标签将通过JavaScript动态生成 -->
+    </div>
+</div>
+
+<!-- 菜品展示区域 -->
+<div class="food-grid-container">
+    <div class="grid-header">
+        <h3 class="grid-title"><i class="fas fa-list"></i> 菜品列表</h3>
+        <div class="food-count">显示 <span id="currentCount">0</span> / <span id="totalCount">0</span> 道菜</div>
+    </div>
+    <div class="food-grid" id="foodGrid">
+        <!-- 菜品卡片将通过JavaScript动态生成 -->
+    </div>
+</div>
+
+<!-- 历史记录区域 -->
+<div class="history-section">
+    <h3 class="history-title"><i class="fas fa-history"></i> 最近选择记录</h3>
+    <div class="history-grid" id="historyGrid">
+        <!-- 历史记录将通过JavaScript动态生成 -->
+    </div>
+</div>
+</div>
+
+<footer>
+<p>随机点菜助手 &copy; 2026 | 解决您的选择困难症 | 数据库包含超过600种中国各地美食</p>
+<div class="shortcuts">
+    <div><span class="shortcut-key">空格键</span> 随机点菜</div>
+    <div><span class="shortcut-key">Ctrl + R</span> 重新开始</div>
+    <div><span class="shortcut-key">点击分类</span> 筛选菜品</div>
+</div>
+</footer>
+
+<script>
+// 食品数据库 - 包含超过600种中国各地美食
+const foodDatabase = [
+    // ========== 八大菜系 ==========
+    // 川菜（25种）
+    { id: 1, name: "麻婆豆腐", desc: "麻辣鲜香，豆腐嫩滑，经典川菜", icon: "🧈", category: "川菜" },
+    { id: 2, name: "水煮鱼", desc: "麻辣鲜香，鱼肉嫩滑，川味经典", icon: "🐟", category: "川菜" },
+    { id: 3, name: "回锅肉", desc: "肥而不腻，香气扑鼻，川菜代表", icon: "🥓", category: "川菜" },
+    { id: 4, name: "辣子鸡", desc: "麻辣干香，鸡肉酥脆，川味十足", icon: "🍗", category: "川菜" },
+    { id: 5, name: "宫保鸡丁", desc: "麻辣鲜香，鸡肉嫩滑，花生香脆", icon: "🍗", category: "川菜" },
+    { id: 6, name: "夫妻肺片", desc: "麻辣鲜香，牛杂爽口，成都名菜", icon: "🥩", category: "川菜" },
+    { id: 7, name: "鱼香肉丝", desc: "酸甜微辣，鱼香味浓，肉丝嫩滑", icon: "🍖", category: "川菜" },
+    { id: 8, name: "毛血旺", desc: "麻辣鲜香，配料丰富，重庆特色", icon: "🍲", category: "川菜" },
+    { id: 9, name: "酸菜鱼", desc: "酸辣开胃，鱼肉鲜美，汤底醇厚", icon: "🐟", category: "川菜" },
+    { id: 10, name: "口水鸡", desc: "麻辣鲜香，鸡肉嫩滑，开胃凉菜", icon: "🍗", category: "川菜" },
+    { id: 11, name: "担担面", desc: "麻辣鲜香，面条筋道，四川小吃", icon: "🍜", category: "川菜" },
+    { id: 12, name: "钟水饺", desc: "皮薄馅大，红油香辣，成都名吃", icon: "🥟", category: "川菜" },
+    { id: 13, name: "龙抄手", desc: "皮薄馅嫩，汤鲜味美，四川名点", icon: "🥟", category: "川菜" },
+    { id: 14, name: "燃面", desc: "干香麻辣，面条筋道，宜宾特色", icon: "🍜", category: "川菜" },
+    { id: 15, name: "棒棒鸡", desc: "麻辣鲜香，鸡肉嫩滑，凉菜经典", icon: "🍗", category: "川菜" },
+    { id: 16, name: "蒜泥白肉", desc: "五花肉嫩滑，蒜泥香辣，四川凉菜", icon: "🥓", category: "川菜" },
+    { id: 17, name: "麻辣兔头", desc: "麻辣鲜香，兔头入味，成都特色", icon: "🐰", category: "川菜" },
+    { id: 18, name: "干煸肥肠", desc: "麻辣干香，肥肠酥脆，下酒好菜", icon: "🐖", category: "川菜" },
+    { id: 19, name: "芋儿鸡", desc: "芋头软糯，鸡肉鲜嫩，川味炖菜", icon: "🍗", category: "川菜" },
+    { id: 20, name: "泡椒凤爪", desc: "酸辣爽口，凤爪脆嫩，川味泡菜", icon: "🐔", category: "川菜" },
+    { id: 21, name: "川北凉粉", desc: "凉粉爽滑，麻辣鲜香，四川小吃", icon: "🧊", category: "川菜" },
+    { id: 22, name: "干锅系列", desc: "麻辣干锅，多种食材，香气扑鼻", icon: "🍲", category: "川菜" },
+    { id: 23, name: "甜水面", desc: "面条粗壮，甜咸微辣，成都小吃", icon: "🍜", category: "川菜" },
+    { id: 24, name: "叶儿粑", desc: "糯米包裹，馅料多样，四川小吃", icon: "🍡", category: "川菜" },
+    { id: 25, name: "三大炮", desc: "糯米制品，香甜软糯，四川小吃", icon: "🍡", category: "川菜" },
+    
+    // 粤菜（25种）
+    { id: 26, name: "白切鸡", desc: "鸡肉嫩滑，原汁原味，粤菜代表", icon: "🍗", category: "粤菜" },
+    { id: 27, name: "烧鹅", desc: "皮脆肉嫩，香气扑鼻，广式烧味", icon: "🦆", category: "粤菜" },
+    { id: 28, name: "叉烧", desc: "甜咸适中，肉质鲜嫩，经典烧味", icon: "🥓", category: "粤菜" },
+    { id: 29, name: "豉油鸡", desc: "鸡肉嫩滑，豉油香浓，广式名菜", icon: "🍗", category: "粤菜" },
+    { id: 30, name: "清蒸鱼", desc: "鱼肉鲜嫩，原汁原味，粤菜经典", icon: "🐟", category: "粤菜" },
+    { id: 31, name: "老火靓汤", desc: "汤鲜味美，营养丰富，广东特色", icon: "🍲", category: "粤菜" },
+    { id: 32, name: "肠粉", desc: "米浆嫩滑，配料丰富，广式早点", icon: "🍜", category: "粤菜" },
+    { id: 33, name: "虾饺", desc: "皮薄馅大，虾仁鲜美，广式茶点", icon: "🥟", category: "粤菜" },
+    { id: 34, name: "烧卖", desc: "薄皮大馅，鲜美多汁，广式点心", icon: "🥟", category: "粤菜" },
+    { id: 35, name: "凤爪", desc: "软糯入味，胶原丰富，广式茶点", icon: "🐔", category: "粤菜" },
+    { id: 36, name: "糯米鸡", desc: "糯米香软，鸡肉鲜美，广式点心", icon: "🍚", category: "粤菜" },
+    { id: 37, name: "萝卜糕", desc: "软糯咸香，萝卜清甜，广式糕点", icon: "🥕", category: "粤菜" },
+    { id: 38, name: "叉烧包", desc: "松软面皮，叉烧馅料，广式包点", icon: "🥟", category: "粤菜" },
+    { id: 39, name: "云吞面", desc: "云吞鲜美，面条筋道，广式面食", icon: "🍜", category: "粤菜" },
+    { id: 40, name: "干炒牛河", desc: "镬气十足，牛肉嫩滑，广式炒粉", icon: "🍜", category: "粤菜" },
+    { id: 41, name: "煲仔饭", desc: "米饭香脆，配料丰富，广式煲饭", icon: "🍚", category: "粤菜" },
+    { id: 42, name: "盐焗鸡", desc: "鸡肉咸香，肉质鲜嫩，广东名菜", icon: "🍗", category: "粤菜" },
+    { id: 43, name: "柱侯牛腩", desc: "牛腩软烂，柱侯酱香，广式炖菜", icon: "🥩", category: "粤菜" },
+    { id: 44, name: "潮汕牛肉丸", desc: "牛肉丸Q弹，汤鲜味美，潮汕特色", icon: "🥩", category: "粤菜" },
+    { id: 45, name: "潮汕砂锅粥", desc: "粥品绵密，配料丰富，潮汕美食", icon: "🥣", category: "粤菜" },
+    { id: 46, name: "蚝仔烙", desc: "蚝仔鲜美，蛋饼香脆，潮汕小吃", icon: "🦪", category: "粤菜" },
+    { id: 47, name: "双皮奶", desc: "奶香浓郁，滑嫩可口，顺德甜品", icon: "🍮", category: "粤菜" },
+    { id: 48, name: "姜撞奶", desc: "姜汁香浓，牛奶嫩滑，顺德甜品", icon: "🥛", category: "粤菜" },
+    { id: 49, name: "炸牛奶", desc: "外酥内滑，奶香浓郁，顺德小吃", icon: "🥛", category: "粤菜" },
+    { id: 50, name: "广式月饼", desc: "皮薄馅厚，口味多样，广式糕点", icon: "🥮", category: "粤菜" },
+    
+    // 湘菜（20种）
+    { id: 51, name: "剁椒鱼头", desc: "鲜辣开胃，鱼肉嫩滑，湘菜代表", icon: "🐟", category: "湘菜" },
+    { id: 52, name: "毛氏红烧肉", desc: "肥而不腻，甜咸适中，湘味经典", icon: "🥩", category: "湘菜" },
+    { id: 53, name: "辣椒炒肉", desc: "鲜辣下饭，猪肉嫩滑，湖南家常", icon: "🌶️", category: "湘菜" },
+    { id: 54, name: "口味虾", desc: "麻辣鲜香，虾肉Q弹，长沙名吃", icon: "🦐", category: "湘菜" },
+    { id: 55, name: "腊味合蒸", desc: "腊味香浓，咸鲜下饭，湖南特色", icon: "🥓", category: "湘菜" },
+    { id: 56, name: "东安子鸡", desc: "酸辣开胃，鸡肉嫩滑，永州名菜", icon: "🍗", category: "湘菜" },
+    { id: 57, name: "湘西土匪鸭", desc: "香辣入味，鸭肉紧实，湘西特色", icon: "🦆", category: "湘菜" },
+    { id: 58, name: "湖南米粉", desc: "米粉爽滑，汤鲜味美，湖南早餐", icon: "🍜", category: "湘菜" },
+    { id: 59, name: "臭豆腐", desc: "闻着臭吃着香，外酥里嫩，长沙名吃", icon: "🧈", category: "湘菜" },
+    { id: 60, name: "糖油粑粑", desc: "软糯香甜，外脆内软，湖南小吃", icon: "🍡", category: "湘菜" },
+    { id: 61, name: "血鸭", desc: "鸭肉鲜嫩，血酱浓郁，永州特色", icon: "🦆", category: "湘菜" },
+    { id: 62, name: "擂辣椒皮蛋", desc: "辣椒香辣，皮蛋Q弹，湖南凉菜", icon: "🌶️", category: "湘菜" },
+    { id: 63, name: "湘西酸肉", desc: "酸辣开胃，肉质鲜嫩，湘西特色", icon: "🥩", category: "湘菜" },
+    { id: 64, name: "腊肉炒藜蒿", desc: "腊肉咸香，藜蒿清脆，湖南时令", icon: "🥓", category: "湘菜" },
+    { id: 65, name: "红烧肉丸", desc: "肉丸鲜嫩，红烧入味，湖南家常", icon: "🍡", category: "湘菜" },
+    { id: 66, name: "酱板鸭", desc: "鸭肉紧实，酱香浓郁，湖南特产", icon: "🦆", category: "湘菜" },
+    { id: 67, name: "湘味腊鱼", desc: "鱼肉咸香，腊味浓郁，湖南腊味", icon: "🐟", category: "湘菜" },
+    { id: 68, name: "湖南酱菜", desc: "多种酱菜，开胃下饭，湖南小菜", icon: "🥬", category: "湘菜" },
+    { id: 69, name: "糍粑", desc: "糯米制品，软糯香甜，湖南小吃", icon: "🍡", category: "湘菜" },
+    { id: 70, name: "灯芯糕", desc: "糕点香甜，形似灯芯，湖南糕点", icon: "🍰", category: "湘菜" },
+    
+    // 鲁菜（20种）
+    { id: 71, name: "葱烧海参", desc: "海参软糯，葱香浓郁，鲁菜经典", icon: "🦑", category: "鲁菜" },
+    { id: 72, name: "九转大肠", desc: "肥而不腻，酸甜咸辣，济南名菜", icon: "🐖", category: "鲁菜" },
+    { id: 73, name: "糖醋鲤鱼", desc: "外酥里嫩，酸甜可口，鲁菜代表", icon: "🐟", category: "鲁菜" },
+    { id: 74, name: "油焖大虾", desc: "虾肉鲜嫩，酱香浓郁，胶东菜", icon: "🦐", category: "鲁菜" },
+    { id: 75, name: "德州扒鸡", desc: "鸡肉软烂，骨肉分离，德州名吃", icon: "🍗", category: "鲁菜" },
+    { id: 76, name: "锅烧肘子", desc: "外酥里嫩，肥而不腻，鲁菜名品", icon: "🍖", category: "鲁菜" },
+    { id: 77, name: "爆炒腰花", desc: "腰花嫩滑，咸鲜可口，济南名菜", icon: "🐖", category: "鲁菜" },
+    { id: 78, name: "红烧大虾", desc: "虾肉鲜甜，酱汁浓郁，胶东特色", icon: "🦐", category: "鲁菜" },
+    { id: 79, name: "四喜丸子", desc: "肉丸鲜嫩，汤汁浓郁，鲁菜经典", icon: "🍡", category: "鲁菜" },
+    { id: 80, name: "糟溜鱼片", desc: "鱼片嫩滑，糟香浓郁，鲁菜名菜", icon: "🐟", category: "鲁菜" },
+    { id: 81, name: "烩乌鱼蛋", desc: "乌鱼蛋鲜嫩，汤鲜味美，鲁菜名品", icon: "🐙", category: "鲁菜" },
+    { id: 82, name: "奶汤蒲菜", desc: "蒲菜清脆，奶汤香浓，济南名菜", icon: "🥬", category: "鲁菜" },
+    { id: 83, name: "布袋鸡", desc: "整鸡去骨，馅料丰富，鲁菜技艺", icon: "🍗", category: "鲁菜" },
+    { id: 84, name: "黄焖鸡", desc: "鸡肉嫩滑，酱汁浓郁，济南名吃", icon: "🍗", category: "鲁菜" },
+    { id: 85, name: "泰山三美", desc: "白菜豆腐水，清淡鲜美，泰山特色", icon: "🥬", category: "鲁菜" },
+    { id: 86, name: "孔府一品锅", desc: "多种食材，层次丰富，孔府菜", icon: "🍲", category: "鲁菜" },
+    { id: 87, name: "诗礼银杏", desc: "银杏软糯，甜香适口，孔府甜品", icon: "🌰", category: "鲁菜" },
+    { id: 88, name: "带子上朝", desc: "鸭肉鲜嫩，寓意吉祥，孔府菜", icon: "🦆", category: "鲁菜" },
+    { id: 89, name: "拔丝山药", desc: "山药香甜，拔丝细长，鲁菜甜品", icon: "🍠", category: "鲁菜" },
+    { id: 90, name: "山东煎饼", desc: "煎饼酥脆，搭配大葱，山东特色", icon: "🫓", category: "鲁菜" },
+    
+    // 淮扬菜（20种）
+    { id: 91, name: "清炖狮子头", desc: "肉丸鲜嫩，汤清味醇，淮扬名菜", icon: "🍖", category: "淮扬菜" },
+    { id: 92, name: "文思豆腐", desc: "刀工精湛，豆腐细如发丝，淮扬代表", icon: "🧈", category: "淮扬菜" },
+    { id: 93, name: "松鼠鳜鱼", desc: "形似松鼠，外酥里嫩，酸甜可口", icon: "🐟", category: "淮扬菜" },
+    { id: 94, name: "大煮干丝", desc: "干丝嫩滑，汤鲜味美，淮扬名菜", icon: "🍲", category: "淮扬菜" },
+    { id: 95, name: "扬州炒饭", desc: "粒粒分明，配料丰富，扬州名吃", icon: "🍚", category: "淮扬菜" },
+    { id: 96, name: "蟹粉狮子头", desc: "肉丸鲜嫩，蟹粉鲜美，淮扬名菜", icon: "🦀", category: "淮扬菜" },
+    { id: 97, name: "水晶肴肉", desc: "肉冻晶莹，咸鲜适口，镇江名菜", icon: "🥩", category: "淮扬菜" },
+    { id: 98, name: "无锡排骨", desc: "甜咸适中，肉质酥烂，无锡名菜", icon: "🍖", category: "淮扬菜" },
+    { id: 99, name: "盐水鸭", desc: "鸭肉嫩滑，咸鲜适中，南京名菜", icon: "🦆", category: "淮扬菜" },
+    { id: 100, name: "镇江锅盖面", desc: "面条筋道，汤鲜味美，镇江特色", icon: "🍜", category: "淮扬菜" },
+    { id: 101, name: "南京板鸭", desc: "鸭肉紧实，咸香适口，南京特产", icon: "🦆", category: "淮扬菜" },
+    { id: 102, name: "苏式熏鱼", desc: "鱼肉酥脆，甜咸适口，苏州特色", icon: "🐟", category: "淮扬菜" },
+    { id: 103, name: "阳澄湖大闸蟹", desc: "蟹肉鲜美，蟹黄饱满，江苏特产", icon: "🦀", category: "淮扬菜" },
+    { id: 104, name: "金陵盐水鸭", desc: "鸭肉嫩滑，咸鲜适中，南京名菜", icon: "🦆", category: "淮扬菜" },
+    { id: 105, name: "苏州松鼠桂鱼", desc: "形似松鼠，外酥里嫩，苏州名菜", icon: "🐟", category: "淮扬菜" },
+    { id: 106, name: "扬州三丁包", desc: "包子松软，三丁鲜美，扬州早点", icon: "🥟", category: "淮扬菜" },
+    { id: 107, name: "苏式月饼", desc: "酥皮松软，馅料多样，苏州糕点", icon: "🥮", category: "淮扬菜" },
+    { id: 108, name: "南京桂花鸭", desc: "鸭肉香甜，桂花香浓，南京特色", icon: "🦆", category: "淮扬菜" },
+    { id: 109, name: "无锡小笼包", desc: "皮薄馅大，汤汁丰富，无锡名点", icon: "🥟", category: "淮扬菜" },
+    { id: 110, name: "镇江肴肉", desc: "肉冻晶莹，咸鲜适口，镇江特产", icon: "🥩", category: "淮扬菜" },
+    
+    // 闽菜（15种）
+    { id: 111, name: "佛跳墙", desc: "山珍海味，汤浓味美，闽菜代表", icon: "🍲", category: "闽菜" },
+    { id: 112, name: "荔枝肉", desc: "形似荔枝，酸甜可口，福州名菜", icon: "🍖", category: "闽菜" },
+    { id: 113, name: "闽南蚵仔煎", desc: "海蛎鲜美，蛋饼香脆，闽南小吃", icon: "🦪", category: "闽菜" },
+    { id: 114, name: "福建沙县小吃", desc: "小吃多样，经济实惠，沙县特色", icon: "🍲", category: "闽菜" },
+    { id: 115, name: "福州鱼丸", desc: "鱼丸Q弹，汤鲜味美，福州名吃", icon: "🍡", category: "闽菜" },
+    { id: 116, name: "闽南肉粽", desc: "糯米香软，配料丰富，闽南粽子", icon: "🍙", category: "闽菜" },
+    { id: 117, name: "厦门沙茶面", desc: "沙茶酱香，面条筋道，厦门特色", icon: "🍜", category: "闽菜" },
+    { id: 118, name: "泉州牛肉羹", desc: "牛肉嫩滑，羹汤鲜美，泉州名吃", icon: "🥩", category: "闽菜" },
+    { id: 119, name: "莆田卤面", desc: "面条筋道，卤汁浓郁，莆田特色", icon: "🍜", category: "闽菜" },
+    { id: 120, name: "龙岩芋子包", desc: "芋头外皮，馅料多样，龙岩小吃", icon: "🥟", category: "闽菜" },
+    { id: 121, name: "闽北熏鹅", desc: "鹅肉熏香，肉质紧实，闽北特产", icon: "🦆", category: "闽菜" },
+    { id: 122, name: "闽西八大干", desc: "八种干菜，风味独特，闽西特产", icon: "🥓", category: "闽菜" },
+    { id: 123, name: "闽侯橄榄", desc: "橄榄清香，回甘生津，福建特产", icon: "🫒", category: "闽菜" },
+    { id: 124, name: "福建光饼", desc: "饼皮酥脆，内馅多样，福建小吃", icon: "🫓", category: "闽菜" },
+    { id: 125, name: "闽南润饼", desc: "薄饼包裹，配料丰富，闽南小吃", icon: "🌯", category: "闽菜" },
+    
+    // 浙菜（15种）
+    { id: 126, name: "西湖醋鱼", desc: "鱼肉鲜嫩，酸甜适口，杭州名菜", icon: "🐟", category: "浙菜" },
+    { id: 127, name: "龙井虾仁", desc: "虾仁嫩滑，龙井茶香，杭州名菜", icon: "🦐", category: "浙菜" },
+    { id: 128, name: "东坡肉", desc: "肥而不腻，入口即化，杭州名菜", icon: "🥩", category: "浙菜" },
+    { id: 129, name: "叫化鸡", desc: "鸡肉鲜嫩，荷叶香浓，杭州名菜", icon: "🍗", category: "浙菜" },
+    { id: 130, name: "宁波汤圆", desc: "皮薄馅大，香甜软糯，宁波名点", icon: "🍡", category: "浙菜" },
+    { id: 131, name: "绍兴醉鸡", desc: "鸡肉嫩滑，酒香浓郁，绍兴名菜", icon: "🍗", category: "浙菜" },
+    { id: 132, name: "金华火腿", desc: "火腿咸香，肉质鲜美，金华特产", icon: "🥓", category: "浙菜" },
+    { id: 133, name: "温州鱼丸", desc: "鱼丸Q弹，汤鲜味美，温州名吃", icon: "🍡", category: "浙菜" },
+    { id: 134, name: "嘉兴粽子", desc: "粽子香糯，馅料多样，嘉兴名点", icon: "🍙", category: "浙菜" },
+    { id: 135, name: "湖州馄饨", desc: "馄饨鲜美，汤清味美，湖州小吃", icon: "🥟", category: "浙菜" },
+    { id: 136, name: "台州糟羹", desc: "羹汤浓郁，配料丰富，台州小吃", icon: "🥣", category: "浙菜" },
+    { id: 137, name: "舟山海鲜", desc: "海鲜新鲜，原汁原味，舟山特色", icon: "🦐", category: "浙菜" },
+    { id: 138, name: "丽水缙云烧饼", desc: "烧饼酥脆，梅干菜香，缙云特产", icon: "🫓", category: "浙菜" },
+    { id: 139, name: "衢州三头一掌", desc: "兔头鸭头鱼头鸭掌，辣味浓郁", icon: "🍖", category: "浙菜" },
+    { id: 140, name: "义乌红糖", desc: "红糖香甜，用途多样，义乌特产", icon: "🍬", category: "浙菜" },
+    
+    // 徽菜（15种）
+    { id: 141, name: "臭鳜鱼", desc: "闻着臭吃着香，鱼肉鲜嫩，徽菜代表", icon: "🐟", category: "徽菜" },
+    { id: 142, name: "毛豆腐", desc: "豆腐长毛，煎制香浓，徽州特色", icon: "🧈", category: "徽菜" },
+    { id: 143, name: "黄山炖鸽", desc: "鸽子鲜嫩，汤清味醇，黄山名菜", icon: "🕊️", category: "徽菜" },
+    { id: 144, name: "问政山笋", desc: "山笋清脆，鲜嫩可口，徽州特产", icon: "🎍", category: "徽菜" },
+    { id: 145, name: "胡适一品锅", desc: "多种食材，层层叠加，徽州名菜", icon: "🍲", category: "徽菜" },
+    { id: 146, name: "徽州饼", desc: "饼皮酥脆，馅料多样，徽州小吃", icon: "🫓", category: "徽菜" },
+    { id: 147, name: "芜湖虾籽面", desc: "面条筋道，虾籽鲜美，芜湖名吃", icon: "🍜", category: "徽菜" },
+    { id: 148, name: "安庆江毛水饺", desc: "水饺鲜美，汤汁浓郁，安庆名点", icon: "🥟", category: "徽菜" },
+    { id: 149, name: "铜陵姜", desc: "生姜辛辣，用途多样，铜陵特产", icon: "🫚", category: "徽菜" },
+    { id: 150, name: "宣城蜜枣", desc: "蜜枣香甜，软糯可口，宣城特产", icon: "🍬", category: "徽菜" },
+    { id: 151, name: "池州臭豆腐", desc: "豆腐发酵，闻臭吃香，池州小吃", icon: "🧈", category: "徽菜" },
+    { id: 152, name: "亳州牛肉馍", desc: "馍皮酥脆，牛肉馅料，亳州名吃", icon: "🥙", category: "徽菜" },
+    { id: 153, name: "阜阳格拉条", desc: "面条粗壮，芝麻酱香，阜阳特色", icon: "🍜", category: "徽菜" },
+    { id: 154, name: "宿州符离集烧鸡", desc: "烧鸡酥烂，香气扑鼻，宿州名吃", icon: "🍗", category: "徽菜" },
+    { id: 155, name: "蚌埠烧饼夹里脊", desc: "烧饼酥脆，里脊香嫩，蚌埠小吃", icon: "🥙", category: "徽菜" },
+    
+    // ========== 各省特色菜 ==========
+    // 北京菜（10种）
+    { id: 156, name: "北京烤鸭", desc: "鸭皮酥脆，鸭肉嫩滑，北京名菜", icon: "🦆", category: "北京菜" },
+    { id: 157, name: "炸酱面", desc: "炸酱香浓，面条筋道，北京特色", icon: "🍜", category: "北京菜" },
+    { id: 158, name: "涮羊肉", desc: "羊肉鲜嫩，蘸料丰富，北京火锅", icon: "🥩", category: "北京菜" },
+    { id: 159, name: "驴打滚", desc: "糯米包裹，豆面香甜，北京小吃", icon: "🍡", category: "北京菜" },
+    { id: 160, name: "豆汁焦圈", desc: "豆汁酸爽，焦圈酥脆，北京早点", icon: "🥣", category: "北京菜" },
+    { id: 161, name: "艾窝窝", desc: "糯米制品，馅料香甜，北京小吃", icon: "🍡", category: "北京菜" },
+    { id: 162, name: "炒肝", desc: "肝肠嫩滑，蒜香浓郁，北京小吃", icon: "🐖", category: "北京菜" },
+    { id: 163, name: "爆肚", desc: "牛肚脆嫩，蘸料香浓，北京小吃", icon: "🐂", category: "北京菜" },
+    { id: 164, name: "门钉肉饼", desc: "肉饼酥脆，馅料丰富，北京小吃", icon: "🫓", category: "北京菜" },
+    { id: 165, name: "冰糖葫芦", desc: "山楂酸甜，糖衣脆甜，北京小吃", icon: "🍡", category: "北京菜" },
+    
+    // 上海菜（10种）
+    { id: 166, name: "小笼包", desc: "皮薄馅大，汤汁丰富，上海名点", icon: "🥟", category: "上海菜" },
+    { id: 167, name: "生煎包", desc: "底部酥脆，汤汁鲜美，上海小吃", icon: "🥟", category: "上海菜" },
+    { id: 168, name: "本帮红烧肉", desc: "甜咸适中，肥而不腻，上海本帮", icon: "🥩", category: "上海菜" },
+    { id: 169, name: "葱油拌面", desc: "葱油香浓，面条筋道，上海小吃", icon: "🍜", category: "上海菜" },
+    { id: 170, name: "八宝鸭", desc: "整鸭去骨，八宝馅料，上海名菜", icon: "🦆", category: "上海菜" },
+    { id: 171, name: "油爆虾", desc: "虾壳酥脆，虾肉鲜嫩，上海本帮", icon: "🦐", category: "上海菜" },
+    { id: 172, name: "腌笃鲜", desc: "咸肉鲜肉，春笋鲜美，上海时令", icon: "🍲", category: "上海菜" },
+    { id: 173, name: "蟹壳黄", desc: "酥皮松脆，馅料多样，上海点心", icon: "🦀", category: "上海菜" },
+    { id: 174, name: "排骨年糕", desc: "排骨酥脆，年糕软糯，上海小吃", icon: "🍖", category: "上海菜" },
+    { id: 175, name: "上海熏鱼", desc: "鱼肉酥脆，甜咸适口，上海凉菜", icon: "🐟", category: "上海菜" },
+    
+    // 天津菜（10种）
+    { id: 176, name: "狗不理包子", desc: "皮薄馅大，汤汁丰富，天津名点", icon: "🥟", category: "天津菜" },
+    { id: 177, name: "十八街麻花", desc: "麻花酥脆，口味多样，天津特产", icon: "🥨", category: "天津菜" },
+    { id: 178, name: "耳朵眼炸糕", desc: "炸糕酥脆，豆沙香甜，天津小吃", icon: "🍡", category: "天津菜" },
+    { id: 179, name: "煎饼果子", desc: "煎饼酥脆，果子香脆，天津早点", icon: "🥞", category: "天津菜" },
+    { id: 180, name: "锅巴菜", desc: "锅巴酥脆，卤汁香浓，天津早点", icon: "🥣", category: "天津菜" },
+    { id: 181, name: "罾蹦鲤鱼", desc: "鲤鱼酥脆，酸甜可口，天津名菜", icon: "🐟", category: "天津菜" },
+    { id: 182, name: "天津烧鸡", desc: "烧鸡酥烂，香气扑鼻，天津名吃", icon: "🍗", category: "天津菜" },
+    { id: 183, name: "杨村糕干", desc: "糕干松软，香甜可口，天津糕点", icon: "🍰", category: "天津菜" },
+    { id: 184, name: "茶汤", desc: "糜子面糊，配料丰富，天津小吃", icon: "🥣", category: "天津菜" },
+    { id: 185, name: "糖炒栗子", desc: "栗子香甜，糖衣脆甜，天津小吃", icon: "🌰", category: "天津菜" },
+    
+    // 重庆菜（10种）
+    { id: 186, name: "重庆火锅", desc: "麻辣鲜香，食材多样，重庆代表", icon: "🍲", category: "重庆菜" },
+    { id: 187, name: "重庆小面", desc: "麻辣鲜香，面条劲道，重庆特色", icon: "🍜", category: "重庆菜" },
+    { id: 188, name: "毛血旺", desc: "麻辣鲜香，配料丰富，重庆名菜", icon: "🍲", category: "重庆菜" },
+    { id: 189, name: "辣子鸡", desc: "麻辣干香，鸡肉酥脆，重庆特色", icon: "🍗", category: "重庆菜" },
+    { id: 190, name: "酸菜鱼", desc: "酸辣开胃，鱼肉鲜美，重庆名菜", icon: "🐟", category: "重庆菜" },
+    { id: 191, name: "万州烤鱼", desc: "鱼肉烤制，麻辣鲜香，万州特色", icon: "🐟", category: "重庆菜" },
+    { id: 192, name: "山城小汤圆", desc: "汤圆小巧，香甜软糯，重庆甜品", icon: "🍡", category: "重庆菜" },
+    { id: 193, name: "磁器口麻花", desc: "麻花酥脆，口味多样，重庆特产", icon: "🥨", category: "重庆菜" },
+    { id: 194, name: "重庆抄手", desc: "抄手鲜美，红油香辣，重庆小吃", icon: "🥟", category: "重庆菜" },
+    { id: 195, name: "合川桃片", desc: "桃片香甜，软糯可口，合川特产", icon: "🍰", category: "重庆菜" },
+    
+    // 东北菜（15种）
+    { id: 196, name: "锅包肉", desc: "外酥里嫩，酸甜可口，东北名菜", icon: "🍖", category: "东北菜" },
+    { id: 197, name: "猪肉炖粉条", desc: "猪肉软烂，粉条筋道，东北炖菜", icon: "🍲", category: "东北菜" },
+    { id: 198, name: "小鸡炖蘑菇", desc: "鸡肉鲜嫩，蘑菇香浓，东北炖菜", icon: "🍗", category: "东北菜" },
+    { id: 199, name: "东北乱炖", desc: "多种食材，一锅炖煮，东北家常", icon: "🍲", category: "东北菜" },
+    { id: 200, name: "地三鲜", desc: "土豆茄子青椒，简单美味，东北菜", icon: "🥔", category: "东北菜" },
+    { id: 201, name: "杀猪菜", desc: "猪肉血肠酸菜，东北特色", icon: "🍲", category: "东北菜" },
+    { id: 202, name: "酸菜白肉", desc: "酸菜酸爽，白肉肥而不腻，东北菜", icon: "🥓", category: "东北菜" },
+    { id: 203, name: "哈尔滨红肠", desc: "红肠熏香，肉质紧实，哈尔滨特产", icon: "🌭", category: "东北菜" },
+    { id: 204, name: "朝鲜冷面", desc: "冷面爽滑，汤清味美，东北朝鲜族", icon: "🍜", category: "东北菜" },
+    { id: 205, name: "烤冷面", desc: "冷面烤制，酱料香浓，东北小吃", icon: "🍜", category: "东北菜" },
+    { id: 206, name: "东北大拉皮", desc: "拉皮爽滑，麻酱香浓，东北凉菜", icon: "🧊", category: "东北菜" },
+    { id: 207, name: "粘豆包", desc: "糯米包裹，豆沙馅料，东北小吃", icon: "🍡", category: "东北菜" },
+    { id: 208, name: "冻梨", desc: "梨子冷冻，解冻后吃，东北特色", icon: "🍐", category: "东北菜" },
+    { id: 209, name: "东北烧烤", desc: "烧烤多样，炭火烤制，东北特色", icon: "🍢", category: "东北菜" },
+    { id: 210, name: "锅烙", desc: "煎饺酥脆，馅料多样，东北小吃", icon: "🥟", category: "东北菜" },
+    
+    // 西北菜（20种）
+    // 陕西（5种）
+    { id: 211, name: "肉夹馍", desc: "馍香肉烂，肥而不腻，陕西名吃", icon: "🥙", category: "西北菜" },
+    { id: 212, name: "羊肉泡馍", desc: "羊肉鲜美，馍块入味，西安名吃", icon: "🍲", category: "西北菜" },
+    { id: 213, name: "凉皮", desc: "凉皮爽滑，辣油香浓，陕西小吃", icon: "🧊", category: "西北菜" },
+    { id: 214, name: "臊子面", desc: "面条筋道，臊子香浓，陕西面食", icon: "🍜", category: "西北菜" },
+    { id: 215, name: "biangbiang面", desc: "面条宽厚，油泼辣子，陕西特色", icon: "🍜", category: "西北菜" },
+    
+    // 甘肃（5种）
+    { id: 216, name: "兰州拉面", desc: "面条筋道，汤鲜味美，兰州特色", icon: "🍜", category: "西北菜" },
+    { id: 217, name: "手抓羊肉", desc: "羊肉鲜嫩，原汁原味，甘肃特色", icon: "🐑", category: "西北菜" },
+    { id: 218, name: "酿皮", desc: "酿皮爽滑，调料香浓，甘肃小吃", icon: "🧊", category: "西北菜" },
+    { id: 219, name: "甜胚子", desc: "青稞发酵，酸甜可口，甘肃甜品", icon: "🥣", category: "西北菜" },
+    { id: 220, name: "灰豆子", desc: "豌豆煮制，香甜软糯，兰州甜品", icon: "🥣", category: "西北菜" },
+    
+    // 宁夏（5种）
+    { id: 221, name: "手抓羊肉", desc: "羊肉鲜嫩，蘸料香浓，宁夏特色", icon: "🐑", category: "西北菜" },
+    { id: 222, name: "羊肉臊子面", desc: "面条筋道，羊肉臊子，宁夏面食", icon: "🍜", category: "西北菜" },
+    { id: 223, name: "烩小吃", desc: "多种小吃，一锅烩制，宁夏特色", icon: "🍲", category: "西北菜" },
+    { id: 224, name: "油香", desc: "油炸面饼，香甜酥脆，宁夏小吃", icon: "🫓", category: "西北菜" },
+    { id: 225, name: "八宝茶", desc: "八种配料，茶香浓郁，宁夏饮品", icon: "🍵", category: "西北菜" },
+    
+    // 青海（5种）
+    { id: 226, name: "青海老酸奶", desc: "酸奶浓稠，酸甜可口，青海特产", icon: "🥛", category: "西北菜" },
+    { id: 227, name: "羊肉串", desc: "羊肉鲜嫩，香料丰富，青海烧烤", icon: "🍢", category: "西北菜" },
+    { id: 228, name: "酿皮", desc: "酿皮爽滑，辣油香浓，青海小吃", icon: "🧊", category: "西北菜" },
+    { id: 229, name: "狗浇尿油饼", desc: "油饼酥脆，名字有趣，青海小吃", icon: "🫓", category: "西北菜" },
+    { id: 230, name: "甜醅", desc: "青稞发酵，酸甜爽口，青海甜品", icon: "🥣", category: "西北菜" },
+    
+    // 西南菜（20种）
+    // 云南（5种）
+    { id: 231, name: "过桥米线", desc: "米线爽滑，汤鲜味美，云南名吃", icon: "🍜", category: "西南菜" },
+    { id: 232, name: "汽锅鸡", desc: "鸡肉鲜嫩，汤清味醇，云南名菜", icon: "🍗", category: "西南菜" },
+    { id: 233, name: "野生菌火锅", desc: "多种菌菇，汤鲜味美，云南特色", icon: "🍲", category: "西南菜" },
+    { id: 234, name: "饵块", desc: "大米制品，多种做法，云南小吃", icon: "🍚", category: "西南菜" },
+    { id: 235, name: "鲜花饼", desc: "酥皮松脆，鲜花馅料，云南糕点", icon: "🥮", category: "西南菜" },
+    
+    // 贵州（5种）
+    { id: 236, name: "酸汤鱼", desc: "酸汤开胃，鱼肉鲜嫩，贵州名菜", icon: "🐟", category: "西南菜" },
+    { id: 237, name: "辣子鸡", desc: "麻辣鲜香，鸡肉酥脆，贵州特色", icon: "🍗", category: "西南菜" },
+    { id: 238, name: "丝娃娃", desc: "薄饼包裹，多种配菜，贵州小吃", icon: "🌯", category: "西南菜" },
+    { id: 239, name: "肠旺面", desc: "面条筋道，血旺嫩滑，贵州面食", icon: "🍜", category: "西南菜" },
+    { id: 240, name: "折耳根", desc: "鱼腥草根，特殊气味，贵州特色", icon: "🌱", category: "西南菜" },
+    
+    // 西藏（5种）
+    { id: 241, name: "糌粑", desc: "青稞炒面，酥油茶拌，西藏主食", icon: "🍚", category: "西南菜" },
+    { id: 242, name: "酥油茶", desc: "酥油茶叶，咸香浓郁，西藏饮品", icon: "🍵", category: "西南菜" },
+    { id: 243, name: "牦牛肉", desc: "牦牛肉质，鲜嫩紧实，西藏特产", icon: "🐂", category: "西南菜" },
+    { id: 244, name: "甜茶", desc: "奶茶香甜，暖身暖心，西藏饮品", icon: "🥛", category: "西南菜" },
+    { id: 245, name: "藏面", desc: "面条粗壮，牛肉汤底，西藏面食", icon: "🍜", category: "西南菜" },
+    
+    // 四川（5种，补充）
+    { id: 246, name: "串串香", desc: "串签煮食，麻辣鲜香，四川火锅", icon: "🍢", category: "西南菜" },
+    { id: 247, name: "冷锅鱼", desc: "鱼肉鲜嫩，麻辣冷锅，四川特色", icon: "🐟", category: "西南菜" },
+    { id: 248, name: "钵钵鸡", desc: "鸡肉串串，红油浸泡，四川小吃", icon: "🍗", category: "西南菜" },
+    { id: 249, name: "担担面", desc: "面条筋道，肉末香浓，四川面食", icon: "🍜", category: "西南菜" },
+    { id: 250, name: "赖汤圆", desc: "汤圆软糯，馅料多样，四川甜品", icon: "🍡", category: "西南菜" },
+    
+    // 华中菜（15种）
+    // 湖北（5种）
+    { id: 251, name: "热干面", desc: "芝麻酱香，面条筋道，武汉特色", icon: "🍜", category: "华中菜" },
+    { id: 252, name: "武昌鱼", desc: "鱼肉鲜嫩，清蒸红烧，湖北名菜", icon: "🐟", category: "华中菜" },
+    { id: 253, name: "三鲜豆皮", desc: "豆皮酥脆，三鲜馅料，武汉小吃", icon: "🫓", category: "华中菜" },
+    { id: 254, name: "藕汤", desc: "莲藕软糯，汤鲜味美，湖北特色", icon: "🍲", category: "华中菜" },
+    { id: 255, name: "鸭脖", desc: "鸭脖麻辣，啃食有味，湖北小吃", icon: "🦆", category: "华中菜" },
+    
+    // 湖南（5种，补充）
+    { id: 256, name: "米粉", desc: "米粉爽滑，汤鲜码子，湖南主食", icon: "🍜", category: "华中菜" },
+    { id: 257, name: "酱板鸭", desc: "鸭肉紧实，酱香浓郁，湖南特产", icon: "🦆", category: "华中菜" },
+    { id: 258, name: "血粑鸭", desc: "鸭肉鲜嫩，血粑香浓，湖南特色", icon: "🦆", category: "华中菜" },
+    { id: 259, name: "刮凉粉", desc: "凉粉爽滑，调料香浓，湖南小吃", icon: "🧊", category: "华中菜" },
+    { id: 260, name: "姊妹团子", desc: "糯米团子，甜咸两种，湖南小吃", icon: "🍡", category: "华中菜" },
+    
+    // 河南（5种）
+    { id: 261, name: "烩面", desc: "面条宽厚，汤浓味美，河南特色", icon: "🍜", category: "华中菜" },
+    { id: 262, name: "胡辣汤", desc: "汤浓味辣，配料丰富，河南早点", icon: "🥣", category: "华中菜" },
+    { id: 263, name: "道口烧鸡", desc: "烧鸡酥烂，香气扑鼻，河南名吃", icon: "🍗", category: "华中菜" },
+    { id: 264, name: "开封灌汤包", desc: "皮薄馅大，汤汁丰富，开封名点", icon: "🥟", category: "华中菜" },
+    { id: 265, name: "洛阳水席", desc: "24道菜，汤汤水水，洛阳特色宴席", icon: "🍲", category: "华中菜" },
+// 江西（5种）
+{ id: 266, name: "瓦罐汤", desc: "汤鲜味美，瓦罐炖煮，江西特色", icon: "🍲", category: "华中菜" },
+{ id: 267, name: "南昌拌粉", desc: "米粉爽滑，调料香浓，南昌小吃", icon: "🍜", category: "华中菜" },
+{ id: 268, name: "藜蒿炒腊肉", desc: "藜蒿清香，腊肉咸香，江西时令", icon: "🥓", category: "华中菜" },
+{ id: 269, name: "萍乡小炒肉", desc: "辣椒鲜辣，猪肉嫩滑，萍乡特色", icon: "🌶️", category: "华中菜" },
+{ id: 270, name: "九江茶饼", desc: "茶饼酥脆，茶香浓郁，九江特产", icon: "🍪", category: "华中菜" },
+
+// ========== 华东菜（补充）==========
+// 江苏（10种）
+{ id: 271, name: "南京盐水鸭", desc: "鸭肉嫩滑，咸鲜适中，南京名菜", icon: "🦆", category: "华东菜" },
+{ id: 272, name: "苏州松鼠鳜鱼", desc: "形似松鼠，外酥里嫩，苏州名菜", icon: "🐟", category: "华东菜" },
+{ id: 273, name: "无锡酱排骨", desc: "排骨酥烂，酱香浓郁，无锡名菜", icon: "🍖", category: "华东菜" },
+{ id: 274, name: "扬州炒饭", desc: "粒粒分明，配料丰富，扬州名吃", icon: "🍚", category: "华东菜" },
+{ id: 275, name: "镇江肴肉", desc: "肉冻晶莹，咸鲜适口，镇江特产", icon: "🥩", category: "华东菜" },
+{ id: 276, name: "常州萝卜干", desc: "萝卜干香脆，咸甜适口，常州特产", icon: "🥕", category: "华东菜" },
+{ id: 277, name: "南通狼山鸡", desc: "鸡肉鲜嫩，汤汁浓郁，南通特产", icon: "🍗", category: "华东菜" },
+{ id: 278, name: "淮安软兜", desc: "鳝鱼嫩滑，蒜香浓郁，淮安名菜", icon: "🐍", category: "华东菜" },
+{ id: 279, name: "盐城藕粉圆子", desc: "藕粉外皮，馅料香甜，盐城小吃", icon: "🍡", category: "华东菜" },
+{ id: 280, name: "泰州黄桥烧饼", desc: "烧饼酥脆，芝麻香浓，泰州特产", icon: "🫓", category: "华东菜" },
+
+// 浙江（10种）
+{ id: 281, name: "杭州东坡肉", desc: "肥而不腻，入口即化，杭州名菜", icon: "🥩", category: "华东菜" },
+{ id: 282, name: "宁波汤圆", desc: "皮薄馅大，香甜软糯，宁波名点", icon: "🍡", category: "华东菜" },
+{ id: 283, name: "温州鱼丸", desc: "鱼丸Q弹，汤鲜味美，温州名吃", icon: "🍡", category: "华东菜" },
+{ id: 284, name: "嘉兴粽子", desc: "粽子香糯，馅料多样，嘉兴名点", icon: "🍙", category: "华东菜" },
+{ id: 285, name: "湖州馄饨", desc: "馄饨鲜美，汤清味美，湖州小吃", icon: "🥟", category: "华东菜" },
+{ id: 286, name: "绍兴醉鸡", desc: "鸡肉嫩滑，酒香浓郁，绍兴名菜", icon: "🍗", category: "华东菜" },
+{ id: 287, name: "金华火腿", desc: "火腿咸香，肉质鲜美，金华特产", icon: "🥓", category: "华东菜" },
+{ id: 288, name: "衢州三头一掌", desc: "兔头鸭头鱼头鸭掌，辣味浓郁", icon: "🍖", category: "华东菜" },
+{ id: 289, name: "舟山海鲜面", desc: "海鲜新鲜，面条筋道，舟山特色", icon: "🍜", category: "华东菜" },
+{ id: 290, name: "丽水缙云烧饼", desc: "烧饼酥脆，梅干菜香，缙云特产", icon: "🫓", category: "华东菜" },
+
+// 安徽（10种）
+{ id: 291, name: "黄山臭鳜鱼", desc: "闻着臭吃着香，鱼肉鲜嫩，徽菜代表", icon: "🐟", category: "华东菜" },
+{ id: 292, name: "合肥李鸿章大杂烩", desc: "多种食材，一锅烩制，合肥名菜", icon: "🍲", category: "华东菜" },
+{ id: 293, name: "芜湖虾籽面", desc: "面条筋道，虾籽鲜美，芜湖名吃", icon: "🍜", category: "华东菜" },
+{ id: 294, name: "蚌埠烧饼夹里脊", desc: "烧饼酥脆，里脊香嫩，蚌埠小吃", icon: "🥙", category: "华东菜" },
+{ id: 295, name: "淮南牛肉汤", desc: "汤鲜味美，牛肉鲜嫩，淮南特色", icon: "🍲", category: "华东菜" },
+{ id: 296, name: "马鞍山采石矶茶干", desc: "茶干香韧，茶香浓郁，马鞍山特产", icon: "🧈", category: "华东菜" },
+{ id: 297, name: "淮北烫面", desc: "面条筋道，汤鲜味美，淮北小吃", icon: "🍜", category: "华东菜" },
+{ id: 298, name: "铜陵姜", desc: "生姜辛辣，用途多样，铜陵特产", icon: "🫚", category: "华东菜" },
+{ id: 299, name: "安庆江毛水饺", desc: "水饺鲜美，汤汁浓郁，安庆名点", icon: "🥟", category: "华东菜" },
+{ id: 300, name: "黄山烧饼", desc: "烧饼酥脆，梅干菜馅，黄山特产", icon: "🫓", category: "华东菜" },
+
+// ========== 华南菜（20种）==========
+// 广东（10种）
+{ id: 301, name: "广式早茶", desc: "茶点多样，精致美味，广东饮食文化", icon: "🍵", category: "华南菜" },
+{ id: 302, name: "潮汕牛肉火锅", desc: "牛肉新鲜，清汤涮煮，潮汕特色", icon: "🍲", category: "华南菜" },
+{ id: 303, name: "顺德鱼生", desc: "鱼肉鲜嫩，配料丰富，顺德名菜", icon: "🐟", category: "华南菜" },
+{ id: 304, name: "客家酿豆腐", desc: "豆腐嫩滑，肉馅鲜美，客家名菜", icon: "🧈", category: "华南菜" },
+{ id: 305, name: "梅菜扣肉", desc: "五花肉肥而不腻，梅菜香浓", icon: "🥩", category: "华南菜" },
+{ id: 306, name: "湛江白切鸡", desc: "鸡肉嫩滑，原汁原味，湛江特色", icon: "🍗", category: "华南菜" },
+{ id: 307, name: "肇庆裹蒸粽", desc: "粽子巨大，馅料丰富，肇庆特产", icon: "🍙", category: "华南菜" },
+{ id: 308, name: "中山脆肉鲩", desc: "鱼肉脆爽，口感独特，中山特产", icon: "🐟", category: "华南菜" },
+{ id: 309, name: "潮汕蚝烙", desc: "蚝仔鲜美，蛋饼香脆，潮汕小吃", icon: "🦪", category: "华南菜" },
+{ id: 310, name: "广州煲仔饭", desc: "米饭香脆，配料丰富，广州特色", icon: "🍚", category: "华南菜" },
+
+// 广西（10种）
+{ id: 311, name: "柳州螺蛳粉", desc: "米粉爽滑，汤鲜味美，柳州特色", icon: "🍜", category: "华南菜" },
+{ id: 312, name: "桂林米粉", desc: "米粉爽滑，卤水香浓，桂林特色", icon: "🍜", category: "华南菜" },
+{ id: 313, name: "南宁老友粉", desc: "酸辣开胃，米粉爽滑，南宁特色", icon: "🍜", category: "华南菜" },
+{ id: 314, name: "梧州龟苓膏", desc: "龟苓膏清凉，清热解毒，梧州特产", icon: "🍮", category: "华南菜" },
+{ id: 315, name: "玉林牛巴", desc: "牛肉干香韧，味道鲜美，玉林特产", icon: "🥩", category: "华南菜" },
+{ id: 316, name: "钦州猪脚粉", desc: "猪脚软烂，米粉爽滑，钦州特色", icon: "🍜", category: "华南菜" },
+{ id: 317, name: "北海海鲜", desc: "海鲜新鲜，原汁原味，北海特色", icon: "🦐", category: "华南菜" },
+{ id: 318, name: "贺州油茶", desc: "油茶香浓，配料丰富，贺州特色", icon: "🍵", category: "华南菜" },
+{ id: 319, name: "百色芒果", desc: "芒果香甜，果肉细腻，百色特产", icon: "🥭", category: "华南菜" },
+{ id: 320, name: "河池火麻汤", desc: "火麻仁熬汤，营养丰富，河池特色", icon: "🥣", category: "华南菜" },
+
+// ========== 华北菜（20种）==========
+// 河北（5种）
+{ id: 321, name: "驴肉火烧", desc: "火烧酥脆，驴肉鲜嫩，河北名吃", icon: "🥙", category: "华北菜" },
+{ id: 322, name: "保定槐茂酱菜", desc: "酱菜香脆，味道鲜美，保定特产", icon: "🥬", category: "华北菜" },
+{ id: 323, name: "承德御土荷叶鸡", desc: "鸡肉鲜嫩，荷叶清香，承德名菜", icon: "🍗", category: "华北菜" },
+{ id: 324, name: "唐山麻糖", desc: "麻糖酥脆，芝麻香浓，唐山特产", icon: "🍬", category: "华北菜" },
+{ id: 325, name: "邯郸豆沫", desc: "豆沫香浓，配料丰富，邯郸小吃", icon: "🥣", category: "华北菜" },
+
+// 山西（5种）
+{ id: 326, name: "刀削面", desc: "面条筋道，卤汁香浓，山西特色", icon: "🍜", category: "华北菜" },
+{ id: 327, name: "山西过油肉", desc: "肉片嫩滑，醋香浓郁，山西名菜", icon: "🥩", category: "华北菜" },
+{ id: 328, name: "平遥牛肉", desc: "牛肉鲜嫩，味道鲜美，平遥特产", icon: "🥩", category: "华北菜" },
+{ id: 329, name: "太原头脑", desc: "羊肉山药黄酒，营养丰富，太原早点", icon: "🥣", category: "华北菜" },
+{ id: 330, name: "忻州莜面栲栳栳", desc: "莜面制作，形状独特，忻州小吃", icon: "🍜", category: "华北菜" },
+
+// 内蒙古（5种）
+{ id: 331, name: "烤全羊", desc: "羊肉鲜嫩，香气扑鼻，蒙古特色", icon: "🐑", category: "华北菜" },
+{ id: 332, name: "手把肉", desc: "羊肉鲜嫩，原汁原味，蒙古特色", icon: "🐑", category: "华北菜" },
+{ id: 333, name: "奶茶", desc: "奶香浓郁，咸香适口，蒙古饮品", icon: "🥛", category: "华北菜" },
+{ id: 334, name: "奶豆腐", desc: "奶香浓郁，口感细腻，蒙古奶制品", icon: "🧀", category: "华北菜" },
+{ id: 335, name: "牛肉干", desc: "牛肉干香，耐储存，蒙古特产", icon: "🥩", category: "华北菜" },
+
+// 山东（补充5种）
+{ id: 336, name: "济南把子肉", desc: "五花肉肥而不腻，酱香浓郁", icon: "🥩", category: "华北菜" },
+{ id: 337, name: "青岛海鲜", desc: "海鲜新鲜，原汁原味，青岛特色", icon: "🦐", category: "华北菜" },
+{ id: 338, name: "烟台苹果", desc: "苹果脆甜，汁多味美，烟台特产", icon: "🍎", category: "华北菜" },
+{ id: 339, name: "潍坊朝天锅", desc: "猪杂煮制，汤鲜味美，潍坊特色", icon: "🍲", category: "华北菜" },
+{ id: 340, name: "济宁甏肉干饭", desc: "猪肉软烂，米饭香浓，济宁特色", icon: "🍚", category: "华北菜" },
+
+// ========== 西北菜（补充20种）==========
+// 新疆（10种）
+{ id: 341, name: "大盘鸡", desc: "鸡肉鲜嫩，土豆入味，新疆名菜", icon: "🍗", category: "西北菜" },
+{ id: 342, name: "烤羊肉串", desc: "羊肉鲜嫩，香料丰富，新疆烧烤", icon: "🍢", category: "西北菜" },
+{ id: 343, name: "手抓饭", desc: "米饭香浓，羊肉鲜嫩，新疆主食", icon: "🍚", category: "西北菜" },
+{ id: 344, name: "馕", desc: "面饼酥脆，耐储存，新疆主食", icon: "🫓", category: "西北菜" },
+{ id: 345, name: "拉条子", desc: "面条筋道，配料丰富，新疆面食", icon: "🍜", category: "西北菜" },
+{ id: 346, name: "烤包子", desc: "包子皮酥脆，羊肉馅鲜美", icon: "🥟", category: "西北菜" },
+{ id: 347, name: "马肠子", desc: "马肉灌肠，风味独特，哈萨克族食品", icon: "🌭", category: "西北菜" },
+{ id: 348, name: "酸奶", desc: "酸奶浓稠，酸甜可口，新疆奶制品", icon: "🥛", category: "西北菜" },
+{ id: 349, name: "哈密瓜", desc: "瓜果香甜，汁多味美，哈密特产", icon: "🍈", category: "西北菜" },
+{ id: 350, name: "葡萄干", desc: "葡萄晾干，甜味浓郁，新疆特产", icon: "🍇", category: "西北菜" },
+
+// 陕西（补充5种）
+{ id: 351, name: "葫芦头", desc: "猪大肠煮制，汤鲜味美，西安小吃", icon: "🐖", category: "西北菜" },
+{ id: 352, name: "锅盔", desc: "面饼厚实，耐储存，陕西主食", icon: "🫓", category: "西北菜" },
+{ id: 353, name: "油泼面", desc: "面条筋道，油泼辣子香，陕西面食", icon: "🍜", category: "西北菜" },
+{ id: 354, name: "枣糕", desc: "红枣制作，香甜软糯，陕西糕点", icon: "🍰", category: "西北菜" },
+{ id: 355, name: "黄桂稠酒", desc: "米酒浓稠，桂花香浓，陕西饮品", icon: "🍶", category: "西北菜" },
+
+// 甘肃（补充5种）
+{ id: 356, name: "浆水面", desc: "面条筋道，浆水酸爽，甘肃面食", icon: "🍜", category: "西北菜" },
+{ id: 357, name: "静宁烧鸡", desc: "烧鸡酥烂，香气扑鼻，静宁特产", icon: "🍗", category: "西北菜" },
+{ id: 358, name: "陇西腊肉", desc: "腊肉咸香，风味独特，陇西特产", icon: "🥓", category: "西北菜" },
+{ id: 359, name: "天水呱呱", desc: "荞麦制品，口感独特，天水小吃", icon: "🥣", category: "西北菜" },
+{ id: 360, name: "张掖搓鱼子", desc: "面鱼形状，口感筋道，张掖小吃", icon: "🍜", category: "西北菜" },
+
+// ========== 西南菜（补充20种）==========
+// 云南（补充10种）
+{ id: 361, name: "云南米线", desc: "米线爽滑，汤鲜味美，云南特色", icon: "🍜", category: "西南菜" },
+{ id: 362, name: "宜良烤鸭", desc: "烤鸭酥脆，肉质鲜嫩，宜良特产", icon: "🦆", category: "西南菜" },
+{ id: 363, name: "宣威火腿", desc: "火腿咸香，肉质鲜美，宣威特产", icon: "🥓", category: "西南菜" },
+{ id: 364, name: "蒙自年糕", desc: "年糕软糯，香甜可口，蒙自特产", icon: "🍡", category: "西南菜" },
+{ id: 365, name: "大理乳扇", desc: "奶制品，可煎可炸，大理特产", icon: "🧀", category: "西南菜" },
+{ id: 366, name: "丽江粑粑", desc: "面饼酥脆，层次分明，丽江小吃", icon: "🫓", category: "西南菜" },
+{ id: 367, name: "西双版纳菠萝饭", desc: "菠萝香甜，米饭松软，版纳特色", icon: "🍍", category: "西南菜" },
+{ id: 368, name: "德宏傣味", desc: "酸辣开胃，香料丰富，德宏特色", icon: "🌶️", category: "西南菜" },
+{ id: 369, name: "怒江漆油鸡", desc: "鸡肉鲜嫩，漆油香浓，怒江特色", icon: "🍗", category: "西南菜" },
+{ id: 370, name: "迪庆牦牛肉", desc: "牦牛肉质，鲜嫩紧实，迪庆特产", icon: "🐂", category: "西南菜" },
+
+// 贵州（补充5种）
+{ id: 371, name: "花溪牛肉粉", desc: "牛肉鲜嫩，米粉爽滑，花溪特色", icon: "🍜", category: "西南菜" },
+{ id: 372, name: "遵义羊肉粉", desc: "羊肉鲜嫩，米粉爽滑，遵义特色", icon: "🍜", category: "西南菜" },
+{ id: 373, name: "安顺裹卷", desc: "米皮包裹，配料多样，安顺小吃", icon: "🌯", category: "西南菜" },
+{ id: 374, name: "毕节汤圆", desc: "汤圆软糯，馅料多样，毕节点心", icon: "🍡", category: "西南菜" },
+{ id: 375, name: "铜仁绿豆粉", desc: "绿豆制作，米粉爽滑，铜仁特色", icon: "🍜", category: "西南菜" },
+
+// 西藏（补充5种）
+{ id: 376, name: "青稞酒", desc: "青稞酿造，酒香浓郁，西藏饮品", icon: "🍶", category: "西南菜" },
+{ id: 377, name: "风干牛肉", desc: "牛肉风干，耐储存，西藏特产", icon: "🥩", category: "西南菜" },
+{ id: 378, name: "人参果饭", desc: "人参果香甜，米饭松软，西藏主食", icon: "🍚", category: "西南菜" },
+{ id: 379, name: "藏包子", desc: "包子皮薄，牛肉馅鲜美，西藏小吃", icon: "🥟", category: "西南菜" },
+{ id: 380, name: "奶渣", desc: "奶制品，酸甜可口，西藏零食", icon: "🧀", category: "西南菜" },
+
+// ========== 东北菜（补充15种）==========
+{ id: 381, name: "东北酱骨头", desc: "骨头酥烂，酱香浓郁，东北名菜", icon: "🍖", category: "东北菜" },
+{ id: 382, name: "得莫利炖鱼", desc: "鱼肉鲜嫩，豆腐入味，东北炖菜", icon: "🐟", category: "东北菜" },
+{ id: 383, name: "东北大拉皮", desc: "拉皮爽滑，麻酱香浓，东北凉菜", icon: "🧊", category: "东北菜" },
+{ id: 384, name: "哈尔滨红肠", desc: "红肠熏香，肉质紧实，哈尔滨特产", icon: "🌭", category: "东北菜" },
+{ id: 385, name: "朝鲜冷面", desc: "冷面爽滑，汤清味美，东北朝鲜族", icon: "🍜", category: "东北菜" },
+{ id: 386, name: "烤冷面", desc: "冷面烤制，酱料香浓，东北小吃", icon: "🍜", category: "东北菜" },
+{ id: 387, name: "粘豆包", desc: "糯米包裹，豆沙馅料，东北小吃", icon: "🍡", category: "东北菜" },
+{ id: 388, name: "冻梨", desc: "梨子冷冻，解冻后吃，东北特色", icon: "🍐", category: "东北菜" },
+{ id: 389, name: "东北烧烤", desc: "烧烤多样，炭火烤制，东北特色", icon: "🍢", category: "东北菜" },
+{ id: 390, name: "锅烙", desc: "煎饺酥脆，馅料多样，东北小吃", icon: "🥟", category: "东北菜" },
+{ id: 391, name: "酸菜汆白肉", desc: "酸菜酸爽，白肉肥而不腻", icon: "🥓", category: "东北菜" },
+{ id: 392, name: "东北大馅饺子", desc: "饺子皮薄馅大，汁多味美", icon: "🥟", category: "东北菜" },
+{ id: 393, name: "东北大丰收", desc: "多种蔬菜，一锅炖煮，东北家常", icon: "🥔", category: "东北菜" },
+{ id: 394, name: "东北粘火勺", desc: "糯米制品，豆沙馅料，东北小吃", icon: "🍡", category: "东北菜" },
+{ id: 395, name: "东北饭包", desc: "米饭蔬菜，大白菜包裹，东北特色", icon: "🥬", category: "东北菜" },
+
+// ========== 清真菜（10种）==========
+{ id: 396, name: "清真烤羊肉", desc: "羊肉鲜嫩，香料丰富，清真特色", icon: "🍢", category: "清真菜" },
+{ id: 397, name: "清真牛肉面", desc: "面条筋道，牛肉鲜嫩，清真面食", icon: "🍜", category: "清真菜" },
+{ id: 398, name: "清真扒羊肉", desc: "羊肉软烂，汤汁浓郁，清真名菜", icon: "🐑", category: "清真菜" },
+{ id: 399, name: "清真烧麦", desc: "烧麦皮薄，羊肉馅鲜美，清真点心", icon: "🥟", category: "清真菜" },
+{ id: 400, name: "清真酱牛肉", desc: "牛肉酱香，肉质紧实，清真冷盘", icon: "🥩", category: "清真菜" },
+{ id: 401, name: "清真羊杂汤", desc: "羊杂鲜美，汤浓味美，清真汤品", icon: "🍲", category: "清真菜" },
+{ id: 402, name: "清真油香", desc: "油炸面饼，香甜酥脆，清真小吃", icon: "🫓", category: "清真菜" },
+{ id: 403, name: "清真馓子", desc: "油炸面食，酥脆香甜，清真小吃", icon: "🥨", category: "清真菜" },
+{ id: 404, name: "清真八宝饭", desc: "糯米香甜，八种配料，清真甜点", icon: "🍚", category: "清真菜" },
+{ id: 405, name: "清真凉粉", desc: "凉粉爽滑，调料香浓，清真小吃", icon: "🧊", category: "清真菜" },
+
+// ========== 素食菜（15种）==========
+{ id: 406, name: "素斋", desc: "全素食材，仿荤造型，佛教素食", icon: "🥗", category: "素食菜" },
+{ id: 407, name: "素鸡", desc: "豆制品，口感似鸡肉，素食蛋白", icon: "🍗", category: "素食菜" },
+{ id: 408, name: "素鸭", desc: "豆制品，口感似鸭肉，素食蛋白", icon: "🦆", category: "素食菜" },
+{ id: 409, name: "素鱼", desc: "豆制品，口感似鱼肉，素食蛋白", icon: "🐟", category: "素食菜" },
+{ id: 410, name: "罗汉斋", desc: "多种蔬菜，清淡鲜美，佛教素食", icon: "🥬", category: "素食菜" },
+{ id: 411, name: "素炒时蔬", desc: "时令蔬菜，清炒保留营养", icon: "🥦", category: "素食菜" },
+{ id: 412, name: "麻婆豆腐（素）", desc: "豆腐嫩滑，麻辣鲜香，素食版", icon: "🧈", category: "素食菜" },
+{ id: 413, name: "素饺子", desc: "素馅饺子，蔬菜多样，素食主食", icon: "🥟", category: "素食菜" },
+{ id: 414, name: "素包子", desc: "素馅包子，蔬菜多样，素食早点", icon: "🥟", category: "素食菜" },
+{ id: 415, name: "素炒饭", desc: "米饭松软，蔬菜多样，素食主食", icon: "🍚", category: "素食菜" },
+{ id: 416, name: "素面", desc: "面条筋道，素汤鲜美，素食面食", icon: "🍜", category: "素食菜" },
+{ id: 417, name: "素火锅", desc: "全素食材，汤底清淡，素食火锅", icon: "🍲", category: "素食菜" },
+{ id: 418, name: "素烧烤", desc: "蔬菜菌菇，烤制香浓，素食烧烤", icon: "🍢", category: "素食菜" },
+{ id: 419, name: "素沙拉", desc: "多种蔬菜，酱汁清爽，素食凉菜", icon: "🥗", category: "素食菜" },
+{ id: 420, name: "素汤", desc: "蔬菜菌菇，汤清味美，素食汤品", icon: "🍲", category: "素食菜" },
+
+// ========== 药膳养生（10种）==========
+{ id: 421, name: "当归鸡汤", desc: "鸡汤鲜美，当归补血，药膳汤品", icon: "🍗", category: "药膳养生" },
+{ id: 422, name: "枸杞炖银耳", desc: "银耳软糯，枸杞补气，养生甜品", icon: "🥣", category: "药膳养生" },
+{ id: 423, name: "红枣桂圆茶", desc: "红枣桂圆，补血养颜，养生饮品", icon: "🍵", category: "药膳养生" },
+{ id: 424, name: "黄芪炖鸡", desc: "鸡肉鲜嫩，黄芪补气，药膳炖品", icon: "🍗", category: "药膳养生" },
+{ id: 425, name: "山药排骨汤", desc: "山药健脾，排骨鲜美，养生汤品", icon: "🍖", category: "药膳养生" },
+{ id: 426, name: "莲子百合粥", desc: "莲子百合，清心安神，养生粥品", icon: "🥣", category: "药膳养生" },
+{ id: 427, name: "茯苓饼", desc: "茯苓健脾，饼皮酥脆，养生点心", icon: "🫓", category: "药膳养生" },
+{ id: 428, name: "阿胶糕", desc: "阿胶补血，核桃芝麻，养生糕点", icon: "🍰", category: "药膳养生" },
+{ id: 429, name: "虫草花炖汤", desc: "虫草花滋补，汤鲜味美，养生汤品", icon: "🍲", category: "药膳养生" },
+{ id: 430, name: "四神汤", desc: "四种药材，健脾祛湿，养生汤品", icon: "🥣", category: "药膳养生" },
+
+// ========== 中华老字号（15种）==========
+{ id: 431, name: "全聚德烤鸭", desc: "北京烤鸭，皮脆肉嫩，中华老字号", icon: "🦆", category: "中华老字号" },
+{ id: 432, name: "东来顺涮羊肉", desc: "羊肉鲜嫩，蘸料丰富，中华老字号", icon: "🥩", category: "中华老字号" },
+{ id: 433, name: "狗不理包子", desc: "天津包子，皮薄馅大，中华老字号", icon: "🥟", category: "中华老字号" },
+{ id: 434, name: "杭州楼外楼", desc: "杭州菜系，西湖醋鱼，中华老字号", icon: "🐟", category: "中华老字号" },
+{ id: 435, name: "上海老饭店", desc: "本帮菜系，油爆虾，中华老字号", icon: "🦐", category: "中华老字号" },
+{ id: 436, name: "广州陶陶居", desc: "广式茶点，虾饺烧卖，中华老字号", icon: "🥟", category: "中华老字号" },
+{ id: 437, name: "西安饭庄", desc: "陕西菜系，羊肉泡馍，中华老字号", icon: "🍲", category: "中华老字号" },
+{ id: 438, name: "成都陈麻婆", desc: "川菜代表，麻婆豆腐，中华老字号", icon: "🧈", category: "中华老字号" },
+{ id: 439, name: "苏州松鹤楼", desc: "苏帮菜系，松鼠鳜鱼，中华老字号", icon: "🐟", category: "中华老字号" },
+{ id: 440, name: "扬州富春茶社", desc: "淮扬点心，三丁包，中华老字号", icon: "🥟", category: "中华老字号" },
+{ id: 441, name: "武汉老通城", desc: "武汉小吃，豆皮，中华老字号", icon: "🫓", category: "中华老字号" },
+{ id: 442, name: "长沙火宫殿", desc: "湖南小吃，臭豆腐，中华老字号", icon: "🧈", category: "中华老字号" },
+{ id: 443, name: "南京马祥兴", desc: "南京菜系，盐水鸭，中华老字号", icon: "🦆", category: "中华老字号" },
+{ id: 444, name: "太原清和元", desc: "山西小吃，头脑，中华老字号", icon: "🥣", category: "中华老字号" },
+{ id: 445, name: "哈尔滨老鼎丰", desc: "东北糕点，月饼，中华老字号", icon: "🥮", category: "中华老字号" },
+
+// ========== 各地早点（20种）==========
+{ id: 446, name: "北京豆汁焦圈", desc: "豆汁酸爽，焦圈酥脆，北京早点", icon: "🥣", category: "早点" },
+{ id: 447, name: "上海小笼包", desc: "皮薄馅大，汤汁丰富，上海早点", icon: "🥟", category: "早点" },
+{ id: 448, name: "广州早茶", desc: "茶点多样，精致美味，广州早点", icon: "🍵", category: "早点" },
+{ id: 449, name: "武汉热干面", desc: "芝麻酱香，面条筋道，武汉早点", icon: "🍜", category: "早点" },
+{ id: 450, name: "西安胡辣汤", desc: "汤浓味辣，配料丰富，西安早点", icon: "🥣", category: "早点" },
+{ id: 451, name: "天津煎饼果子", desc: "煎饼酥脆，果子香脆，天津早点", icon: "🥞", category: "早点" },
+{ id: 452, name: "南京鸭血粉丝汤", desc: "鸭血嫩滑，粉丝爽滑，南京早点", icon: "🍲", category: "早点" },
+{ id: 453, name: "长沙米粉", desc: "米粉爽滑，汤鲜码子，长沙早点", icon: "🍜", category: "早点" },
+{ id: 454, name: "成都担担面", desc: "面条筋道，肉末香浓，成都早点", icon: "🍜", category: "早点" },
+{ id: 455, name: "杭州小馄饨", desc: "馄饨小巧，汤鲜味美，杭州早点", icon: "🥟", category: "早点" },
+{ id: 456, name: "苏州面", desc: "面条细软，浇头多样，苏州早点", icon: "🍜", category: "早点" },
+{ id: 457, name: "厦门沙茶面", desc: "沙茶酱香，面条筋道，厦门早点", icon: "🍜", category: "早点" },
+{ id: 458, name: "兰州牛肉面", desc: "面条筋道，牛肉鲜嫩，兰州早点", icon: "🍜", category: "早点" },
+{ id: 459, name: "桂林米粉", desc: "米粉爽滑，卤水香浓，桂林早点", icon: "🍜", category: "早点" },
+{ id: 460, name: "昆明米线", desc: "米线爽滑，汤鲜味美，昆明早点", icon: "🍜", category: "早点" },
+{ id: 461, name: "沈阳老四季", desc: "鸡汤面，鸡架，沈阳早点", icon: "🍜", category: "早点" },
+{ id: 462, name: "哈尔滨红肠面包", desc: "红肠香浓，面包松软，哈尔滨早点", icon: "🍞", category: "早点" },
+{ id: 463, name: "乌鲁木齐馕", desc: "面饼酥脆，耐储存，乌鲁木齐早点", icon: "🫓", category: "早点" },
+{ id: 464, name: "拉萨酥油茶糌粑", desc: "酥油茶咸香，糌粑充饥，拉萨早点", icon: "🍵", category: "早点" },
+{ id: 465, name: "香港奶茶菠萝油", desc: "奶茶香浓，菠萝油酥脆，香港早点", icon: "🍞", category: "早点" },
+
+// ========== 各地夜市小吃（15种）==========
+{ id: 466, name: "台湾蚵仔煎", desc: "海蛎鲜美，蛋饼香脆，台湾夜市", icon: "🦪", category: "夜市小吃" },
+{ id: 467, name: "香港鸡蛋仔", desc: "外脆内软，蛋香浓郁，香港夜市", icon: "🧇", category: "夜市小吃" },
+{ id: 468, name: "澳门猪扒包", desc: "猪扒香嫩，面包松软，澳门夜市", icon: "🥪", category: "夜市小吃" },
+{ id: 469, name: "北京卤煮", desc: "猪肠猪肺，卤煮入味，北京夜市", icon: "🐖", category: "夜市小吃" },
+{ id: 470, name: "上海生煎包", desc: "底部酥脆，汤汁鲜美，上海夜市", icon: "🥟", category: "夜市小吃" },
+{ id: 471, name: "广州牛杂", desc: "牛杂软烂，萝卜入味，广州夜市", icon: "🐂", category: "夜市小吃" },
+{ id: 472, name: "成都串串香", desc: "串签煮食，麻辣鲜香，成都夜市", icon: "🍢", category: "夜市小吃" },
+{ id: 473, name: "重庆烧烤", desc: "烧烤多样，麻辣鲜香，重庆夜市", icon: "🍢", category: "夜市小吃" },
+{ id: 474, name: "西安烤肉", desc: "羊肉鲜嫩，香料丰富，西安夜市", icon: "🍢", category: "夜市小吃" },
+{ id: 475, name: "长沙臭豆腐", desc: "闻着臭吃着香，外酥里嫩，长沙夜市", icon: "🧈", category: "夜市小吃" },
+{ id: 476, name: "武汉烧烤", desc: "烧烤多样，调料香浓，武汉夜市", icon: "🍢", category: "夜市小吃" },
+{ id: 477, name: "南京鸭血粉丝汤", desc: "鸭血嫩滑，粉丝爽滑，南京夜市", icon: "🍲", category: "夜市小吃" },
+{ id: 478, name: "杭州葱包桧", desc: "油条小葱，面皮包裹，杭州夜市", icon: "🌯", category: "夜市小吃" },
+{ id: 479, name: "苏州糖粥", desc: "粥品香甜，红豆沙，苏州夜市", icon: "🥣", category: "夜市小吃" },
+{ id: 480, name: "沈阳烤鸡架", desc: "鸡架烤制，香酥入味，沈阳夜市", icon: "🍗", category: "夜市小吃" },
+
+// ========== 节日食品（15种）==========
+{ id: 481, name: "春节饺子", desc: "除夕必吃，寓意团圆，春节食品", icon: "🥟", category: "节日食品" },
+{ id: 482, name: "元宵汤圆", desc: "元宵节吃，寓意团圆，元宵食品", icon: "🍡", category: "节日食品" },
+{ id: 483, name: "端午粽子", desc: "端午节吃，纪念屈原，端午食品", icon: "🍙", category: "节日食品" },
+{ id: 484, name: "中秋月饼", desc: "中秋节吃，寓意团圆，中秋食品", icon: "🥮", category: "节日食品" },
+{ id: 485, name: "腊八粥", desc: "腊八节吃，多种食材，腊八食品", icon: "🥣", category: "节日食品" },
+{ id: 486, name: "重阳糕", desc: "重阳节吃，登高祈福，重阳食品", icon: "🍰", category: "节日食品" },
+{ id: 487, name: "清明青团", desc: "清明节吃，青草汁和面，清明食品", icon: "🍡", category: "节日食品" },
+{ id: 488, name: "冬至饺子", desc: "冬至吃，防冻耳朵，冬至食品", icon: "🥟", category: "节日食品" },
+{ id: 489, name: "夏至面", desc: "夏至吃，面条消暑，夏至食品", icon: "🍜", category: "节日食品" },
+{ id: 490, name: "立春春饼", desc: "立春吃，卷菜食用，立春食品", icon: "🫓", category: "节日食品" },
+{ id: 491, name: "腊月二十三糖瓜", desc: "小年吃，祭灶王爷，小年食品", icon: "🍬", category: "节日食品" },
+{ id: 492, name: "正月十五元宵", desc: "元宵节吃，寓意团圆，元宵食品", icon: "🍡", category: "节日食品" },
+{ id: 493, name: "五月初五粽子", desc: "端午节吃，纪念屈原，端午食品", icon: "🍙", category: "节日食品" },
+{ id: 494, name: "八月十五月饼", desc: "中秋节吃，寓意团圆，中秋食品", icon: "🥮", category: "节日食品" },
+{ id: 495, name: "九月初九重阳糕", desc: "重阳节吃，登高祈福，重阳食品", icon: "🍰", category: "节日食品" },
+
+// ========== 少数民族特色（20种）==========
+{ id: 496, name: "蒙古族手把肉", desc: "羊肉鲜嫩，原汁原味，蒙古族特色", icon: "🐑", category: "少数民族特色" },
+{ id: 497, name: "藏族糌粑", desc: "青稞炒面，酥油茶拌，藏族主食", icon: "🍚", category: "少数民族特色" },
+{ id: 498, name: "维吾尔族烤羊肉串", desc: "羊肉鲜嫩，香料丰富，维吾尔族烧烤", icon: "🍢", category: "少数民族特色" },
+{ id: 499, name: "回族油香", desc: "油炸面饼，香甜酥脆，回族小吃", icon: "🫓", category: "少数民族特色" },
+{ id: 500, name: "壮族五色糯米饭", desc: "糯米五色，天然染色，壮族特色", icon: "🍚", category: "少数民族特色" },
+{ id: 501, name: "苗族酸汤鱼", desc: "酸汤开胃，鱼肉鲜嫩，苗族名菜", icon: "🐟", category: "少数民族特色" },
+{ id: 502, name: "彝族砣砣肉", desc: "大块猪肉，简单煮制，彝族特色", icon: "🍖", category: "少数民族特色" },
+{ id: 503, name: "满族萨其马", desc: "油炸面食，糖浆粘合，满族点心", icon: "🍬", category: "少数民族特色" },
+{ id: 504, name: "侗族酸肉", desc: "猪肉发酵，酸香可口，侗族特色", icon: "🥩", category: "少数民族特色" },
+{ id: 505, name: "瑶族油茶", desc: "茶叶油炸，配料丰富，瑶族饮品", icon: "🍵", category: "少数民族特色" },
+{ id: 506, name: "白族三道茶", desc: "一苦二甜三回味，白族茶道", icon: "🍵", category: "少数民族特色" },
+{ id: 507, name: "哈尼族竹筒饭", desc: "竹筒装米，烤制香浓，哈尼族主食", icon: "🍚", category: "少数民族特色" },
+{ id: 508, name: "哈萨克族马肠子", desc: "马肉灌肠，风味独特，哈萨克族食品", icon: "🌭", category: "少数民族特色" },
+{ id: 509, name: "傣族菠萝饭", desc: "菠萝香甜，米饭松软，傣族特色", icon: "🍍", category: "少数民族特色" },
+{ id: 510, name: "黎族竹筒饭", desc: "竹筒装米，烤制香浓，黎族主食", icon: "🍚", category: "少数民族特色" },
+{ id: 511, name: "傈僳族手抓饭", desc: "米饭手抓，配菜丰富，傈僳族特色", icon: "🍚", category: "少数民族特色" },
+{ id: 512, name: "佤族鸡肉烂饭", desc: "鸡肉米饭，煮至烂熟，佤族特色", icon: "🍚", category: "少数民族特色" },
+{ id: 513, name: "畲族乌米饭", desc: "糯米乌黑，植物染色，畲族特色", icon: "🍚", category: "少数民族特色" },
+{ id: 514, name: "高山族小米酒", desc: "小米酿造，酒香浓郁，高山族饮品", icon: "🍶", category: "少数民族特色" },
+{ id: 515, name: "纳西族丽江粑粑", desc: "面饼酥脆，层次分明，纳西族小吃", icon: "🫓", category: "少数民族特色" },
+
+// ========== 补充热门菜品（85种）==========
+// 补充川菜
+{ id: 516, name: "重庆小面", desc: "麻辣鲜香，面条劲道，重庆特色", icon: "🍜", category: "川菜" },
+{ id: 517, name: "成都串串香", desc: "串签煮食，麻辣鲜香，成都火锅", icon: "🍢", category: "川菜" },
+{ id: 518, name: "四川火锅", desc: "麻辣鲜香，食材多样，四川代表", icon: "🍲", category: "川菜" },
+{ id: 519, name: "乐山甜皮鸭", desc: "鸭皮甜脆，鸭肉鲜嫩，乐山特产", icon: "🦆", category: "川菜" },
+{ id: 520, name: "宜宾燃面", desc: "干香麻辣，面条筋道，宜宾特色", icon: "🍜", category: "川菜" },
+{ id: 521, name: "自贡冷吃兔", desc: "兔肉麻辣，冷吃美味，自贡特色", icon: "🐰", category: "川菜" },
+{ id: 522, name: "绵阳米粉", desc: "米粉细软，汤鲜味美，绵阳特色", icon: "🍜", category: "川菜" },
+{ id: 523, name: "南充锅盔", desc: "锅盔酥脆，夹凉粉，南充小吃", icon: "🫓", category: "川菜" },
+{ id: 524, name: "达州灯影牛肉", desc: "牛肉薄如纸，麻辣鲜香，达州特产", icon: "🥩", category: "川菜" },
+{ id: 525, name: "泸州白糕", desc: "米糕松软，香甜可口，泸州小吃", icon: "🍰", category: "川菜" },
+
+// 补充粤菜
+{ id: 526, name: "广州白切鸡", desc: "鸡肉嫩滑，原汁原味，广州名菜", icon: "🍗", category: "粤菜" },
+{ id: 527, name: "潮汕牛肉丸", desc: "牛肉丸Q弹，汤鲜味美，潮汕特色", icon: "🍡", category: "粤菜" },
+{ id: 528, name: "顺德双皮奶", desc: "奶香浓郁，滑嫩可口，顺德甜品", icon: "🍮", category: "粤菜" },
+{ id: 529, name: "客家盐焗鸡", desc: "鸡肉咸香，肉质鲜嫩，客家名菜", icon: "🍗", category: "粤菜" },
+{ id: 530, name: "湛江生蚝", desc: "生蚝鲜美，蒜蓉烤制，湛江特产", icon: "🦪", category: "粤菜" },
+{ id: 531, name: "中山乳鸽", desc: "乳鸽嫩滑，皮脆肉嫩，中山名菜", icon: "🕊️", category: "粤菜" },
+{ id: 532, name: "肇庆裹蒸粽", desc: "粽子巨大，馅料丰富，肇庆特产", icon: "🍙", category: "粤菜" },
+{ id: 533, name: "梅州腌面", desc: "面条筋道，肉末香浓，梅州特色", icon: "🍜", category: "粤菜" },
+{ id: 534, name: "汕尾菜茶", desc: "多种蔬菜，炒米花生，汕尾特色", icon: "🍵", category: "粤菜" },
+{ id: 535, name: "江门古井烧鹅", desc: "烧鹅皮脆，肉嫩多汁，江门特产", icon: "🦆", category: "粤菜" },
+
+// 补充湘菜
+{ id: 536, name: "长沙臭豆腐", desc: "闻着臭吃着香，外酥里嫩，长沙名吃", icon: "🧈", category: "湘菜" },
+{ id: 537, name: "衡阳鱼粉", desc: "鱼肉鲜嫩，米粉爽滑，衡阳特色", icon: "🍜", category: "湘菜" },
+{ id: 538, name: "岳阳虾饼", desc: "虾肉鲜美，饼皮酥脆，岳阳小吃", icon: "🍤", category: "湘菜" },
+{ id: 539, name: "常德牛肉粉", desc: "牛肉鲜嫩，米粉爽滑，常德特色", icon: "🍜", category: "湘菜" },
+{ id: 540, name: "湘潭灯芯糕", desc: "糕点香甜，形似灯芯，湘潭特产", icon: "🍰", category: "湘菜" },
+{ id: 541, name: "邵阳猪血丸子", desc: "猪血豆腐，熏制香浓，邵阳特产", icon: "🍡", category: "湘菜" },
+{ id: 542, name: "益阳麻辣烫", desc: "麻辣鲜香，食材自选，益阳小吃", icon: "🍲", category: "湘菜" },
+{ id: 543, name: "郴州栖凤渡鱼粉", desc: "鱼肉鲜嫩，米粉爽滑，郴州特色", icon: "🍜", category: "湘菜" },
+{ id: 544, name: "永州血鸭", desc: "鸭肉鲜嫩，血酱浓郁，永州特色", icon: "🦆", category: "湘菜" },
+{ id: 545, name: "怀化芷江鸭", desc: "鸭肉鲜嫩，芷江特产，怀化名菜", icon: "🦆", category: "湘菜" },
+
+// 补充鲁菜
+{ id: 546, name: "济南把子肉", desc: "五花肉肥而不腻，酱香浓郁", icon: "🥩", category: "鲁菜" },
+{ id: 547, name: "青岛海鲜", desc: "海鲜新鲜，原汁原味，青岛特色", icon: "🦐", category: "鲁菜" },
+{ id: 548, name: "烟台焖子", desc: "地瓜淀粉，煎制香浓，烟台小吃", icon: "🧈", category: "鲁菜" },
+{ id: 549, name: "潍坊肉火烧", desc: "肉火烧酥脆，馅料丰富，潍坊小吃", icon: "🫓", category: "鲁菜" },
+{ id: 550, name: "济宁甏肉干饭", desc: "猪肉软烂，米饭香浓，济宁特色", icon: "🍚", category: "鲁菜" },
+{ id: 551, name: "泰安煎饼", desc: "煎饼薄脆，搭配大葱，泰安特产", icon: "🫓", category: "鲁菜" },
+{ id: 552, name: "威海海鲜", desc: "海鲜新鲜，原汁原味，威海特色", icon: "🦐", category: "鲁菜" },
+{ id: 553, name: "日照海鲜", desc: "海鲜新鲜，原汁原味，日照特色", icon: "🦐", category: "鲁菜" },
+{ id: 554, name: "滨州锅子饼", desc: "饼皮酥脆，馅料丰富，滨州小吃", icon: "🫓", category: "鲁菜" },
+{ id: 555, name: "菏泽羊肉汤", desc: "羊肉鲜嫩，汤浓味美，菏泽特色", icon: "🍲", category: "鲁菜" },
+
+// 补充淮扬菜
+{ id: 556, name: "南京盐水鸭", desc: "鸭肉嫩滑，咸鲜适中，南京名菜", icon: "🦆", category: "淮扬菜" },
+{ id: 557, name: "苏州松鼠桂鱼", desc: "形似松鼠，外酥里嫩，苏州名菜", icon: "🐟", category: "淮扬菜" },
+{ id: 558, name: "无锡酱排骨", desc: "排骨酥烂，酱香浓郁，无锡名菜", icon: "🍖", category: "淮扬菜" },
+{ id: 559, name: "常州萝卜干", desc: "萝卜干香脆，咸甜适口，常州特产", icon: "🥕", category: "淮扬菜" },
+{ id: 560, name: "镇江肴肉", desc: "肉冻晶莹，咸鲜适口，镇江特产", icon: "🥩", category: "淮扬菜" },
+{ id: 561, name: "扬州炒饭", desc: "粒粒分明，配料丰富，扬州名吃", icon: "🍚", category: "淮扬菜" },
+{ id: 562, name: "泰州黄桥烧饼", desc: "烧饼酥脆，芝麻香浓，泰州特产", icon: "🫓", category: "淮扬菜" },
+{ id: 563, name: "南通狼山鸡", desc: "鸡肉鲜嫩，汤汁浓郁，南通特产", icon: "🍗", category: "淮扬菜" },
+{ id: 564, name: "淮安软兜", desc: "鳝鱼嫩滑，蒜香浓郁，淮安名菜", icon: "🐍", category: "淮扬菜" },
+{ id: 565, name: "盐城藕粉圆子", desc: "藕粉外皮，馅料香甜，盐城小吃", icon: "🍡", category: "淮扬菜" },
+
+// 补充闽菜
+{ id: 566, name: "福州鱼丸", desc: "鱼丸Q弹，汤鲜味美，福州名吃", icon: "🍡", category: "闽菜" },
+{ id: 567, name: "厦门沙茶面", desc: "沙茶酱香，面条筋道，厦门特色", icon: "🍜", category: "闽菜" },
+{ id: 568, name: "泉州牛肉羹", desc: "牛肉嫩滑，羹汤鲜美，泉州名吃", icon: "🥩", category: "闽菜" },
+{ id: 569, name: "漳州卤面", desc: "面条筋道，卤汁浓郁，漳州特色", icon: "🍜", category: "闽菜" },
+{ id: 570, name: "莆田卤面", desc: "面条筋道，卤汁浓郁，莆田特色", icon: "🍜", category: "闽菜" },
+{ id: 571, name: "龙岩芋子包", desc: "芋头外皮，馅料多样，龙岩小吃", icon: "🥟", category: "闽菜" },
+{ id: 572, name: "三明熏鸭", desc: "鸭肉熏香，肉质紧实，三明特产", icon: "🦆", category: "闽菜" },
+{ id: 573, name: "南平光饼", desc: "饼皮酥脆，内馅多样，南平小吃", icon: "🫓", category: "闽菜" },
+{ id: 574, name: "宁德肉丸", desc: "肉丸Q弹，汤鲜味美，宁德小吃", icon: "🍡", category: "闽菜" },
+{ id: 575, name: "平潭时来运转", desc: "地瓜粉皮，海鲜馅料，平潭小吃", icon: "🥟", category: "闽菜" },
+
+// 补充浙菜
+{ id: 576, name: "杭州西湖醋鱼", desc: "鱼肉鲜嫩，酸甜适口，杭州名菜", icon: "🐟", category: "浙菜" },
+{ id: 577, name: "宁波汤圆", desc: "皮薄馅大，香甜软糯，宁波名点", icon: "🍡", category: "浙菜" },
+{ id: 578, name: "温州鱼丸", desc: "鱼丸Q弹，汤鲜味美，温州名吃", icon: "🍡", category: "浙菜" },
+{ id: 579, name: "嘉兴粽子", desc: "粽子香糯，馅料多样，嘉兴名点", icon: "🍙", category: "浙菜" },
+{ id: 580, name: "湖州馄饨", desc: "馄饨鲜美，汤清味美，湖州小吃", icon: "🥟", category: "浙菜" },
+{ id: 581, name: "绍兴醉鸡", desc: "鸡肉嫩滑，酒香浓郁，绍兴名菜", icon: "🍗", category: "浙菜" },
+{ id: 582, name: "金华火腿", desc: "火腿咸香，肉质鲜美，金华特产", icon: "🥓", category: "浙菜" },
+{ id: 583, name: "衢州三头一掌", desc: "兔头鸭头鱼头鸭掌，辣味浓郁", icon: "🍖", category: "浙菜" },
+{ id: 584, name: "舟山海鲜", desc: "海鲜新鲜，原汁原味，舟山特色", icon: "🦐", category: "浙菜" },
+{ id: 585, name: "丽水缙云烧饼", desc: "烧饼酥脆，梅干菜香，缙云特产", icon: "🫓", category: "浙菜" },
+
+// 补充徽菜
+{ id: 586, name: "黄山臭鳜鱼", desc: "闻着臭吃着香，鱼肉鲜嫩，徽菜代表", icon: "🐟", category: "徽菜" },
+{ id: 587, name: "合肥李鸿章大杂烩", desc: "多种食材，一锅烩制，合肥名菜", icon: "🍲", category: "徽菜" },
+{ id: 588, name: "芜湖虾籽面", desc: "面条筋道，虾籽鲜美，芜湖名吃", icon: "🍜", category: "徽菜" },
+{ id: 589, name: "蚌埠烧饼夹里脊", desc: "烧饼酥脆，里脊香嫩，蚌埠小吃", icon: "🥙", category: "徽菜" },
+{ id: 590, name: "淮南牛肉汤", desc: "汤鲜味美，牛肉鲜嫩，淮南特色", icon: "🍲", category: "徽菜" },
+{ id: 591, name: "马鞍山采石矶茶干", desc: "茶干香韧，茶香浓郁，马鞍山特产", icon: "🧈", category: "徽菜" },
+{ id: 592, name: "淮北烫面", desc: "面条筋道，汤鲜味美，淮北小吃", icon: "🍜", category: "徽菜" },
+{ id: 593, name: "铜陵姜", desc: "生姜辛辣，用途多样，铜陵特产", icon: "🫚", category: "徽菜" },
+{ id: 594, name: "安庆江毛水饺", desc: "水饺鲜美，汤汁浓郁，安庆名点", icon: "🥟", category: "徽菜" },
+{ id: 595, name: "黄山烧饼", desc: "烧饼酥脆，梅干菜馅，黄山特产", icon: "🫓", category: "徽菜" },
+
+// 补充其他热门菜品
+{ id: 596, name: "麻辣香锅", desc: "麻辣干锅，食材多样，香气扑鼻", icon: "🍲", category: "川菜" },
+{ id: 597, name: "酸菜鱼", desc: "酸辣开胃，鱼肉鲜美，川菜名菜", icon: "🐟", category: "川菜" },
+{ id: 598, name: "水煮肉片", desc: "麻辣鲜香，肉片嫩滑，川菜代表", icon: "🥩", category: "川菜" },
+{ id: 599, name: "夫妻肺片", desc: "麻辣鲜香，牛杂爽口，成都名菜", icon: "🥩", category: "川菜" },
+{ id: 600, name: "重庆火锅", desc: "麻辣鲜香，食材多样，重庆代表", icon: "🍲", category: "川菜" },
+];
+
+// 初始化变量
+let selectedFood = null;
+let history = [];
+let clickCount = 0;
+let selectedFoodIds = new Set(); // 记录已选择的不同菜品ID
+let currentCategory = "全部";
+let searchTerm = "";
+
+// 获取所有菜品分类
+function getAllCategories() {
+const categories = new Set(["全部"]);
+foodDatabase.forEach(food => {
+    categories.add(food.category);
+});
+return Array.from(categories);
+}
+
+// 初始化页面
+function initPage() {
+const foodGrid = document.getElementById('foodGrid');
+const categoryFilter = document.getElementById('categoryFilter');
+
+// 更新菜品总数
+document.getElementById('totalFoods').textContent = foodDatabase.length;
+document.getElementById('totalCount').textContent = foodDatabase.length;
+
+// 生成分类筛选按钮
+const categories = getAllCategories();
+categoryFilter.innerHTML = '';
+categories.forEach(category => {
+    const button = document.createElement('button');
+    button.className = `category-tab ${category === "全部" ? "active" : ""}`;
+    button.textContent = category;
+    button.dataset.category = category;
+    button.addEventListener('click', () => filterByCategory(category));
+    categoryFilter.appendChild(button);
+});
+
+// 更新分类数量统计
+document.getElementById('categoryCount').textContent = categories.length - 1; // 减去"全部"
+
+// 渲染菜品网格
+renderFoodGrid();
+
+// 初始化搜索功能
+const searchInput = document.getElementById('searchInput');
+searchInput.addEventListener('input', (e) => {
+    searchTerm = e.target.value.toLowerCase();
+    renderFoodGrid();
+});
+
+// 更新点击计数
+updateClickCount();
+}
+
+// 根据分类和搜索词筛选菜品
+function getFilteredFoods() {
+return foodDatabase.filter(food => {
+    // 分类筛选
+    const categoryMatch = currentCategory === "全部" || food.category === currentCategory;
+    
+    // 搜索筛选
+    const searchMatch = !searchTerm || 
+        food.name.toLowerCase().includes(searchTerm) ||
+        food.desc.toLowerCase().includes(searchTerm) ||
+        food.category.toLowerCase().includes(searchTerm);
+    
+    return categoryMatch && searchMatch;
+});
+}
+
+// 渲染菜品网格
+function renderFoodGrid() {
+const foodGrid = document.getElementById('foodGrid');
+const filteredFoods = getFilteredFoods();
+
+foodGrid.innerHTML = '';
+
+if (filteredFoods.length === 0) {
+    const emptyMessage = document.createElement('div');
+    emptyMessage.style.gridColumn = "1 / -1";
+    emptyMessage.style.textAlign = "center";
+    emptyMessage.style.padding = "60px";
+    emptyMessage.style.color = "#95a5a6";
+    emptyMessage.innerHTML = `
+        <i class="fas fa-search" style="font-size: 3.5rem; margin-bottom: 20px; opacity: 0.5;"></i>
+        <h3 style="font-size: 1.5rem; margin-bottom: 10px;">未找到相关菜品</h3>
+        <p style="font-size: 1.1rem;">请尝试其他分类或搜索词</p>
+    `;
+    foodGrid.appendChild(emptyMessage);
+    return;
+}
+
+// 生成食品卡片
+filteredFoods.forEach(food => {
+    const foodCard = document.createElement('div');
+    foodCard.className = `food-card ${selectedFood && selectedFood.id === food.id ? 'selected' : ''}`;
+    foodCard.dataset.id = food.id;
+    foodCard.innerHTML = `
+        <div class="food-icon">${food.icon}</div>
+        <div class="food-name">${food.name}</div>
+        <div class="food-desc">${food.desc}</div>
+        <div class="food-category">${food.category}</div>
+    `;
+    foodGrid.appendChild(foodCard);
+});
+
+// 更新当前显示菜品数量
+document.getElementById('currentCount').textContent = filteredFoods.length;
+}
+
+// 按分类筛选菜品
+function filterByCategory(category) {
+currentCategory = category;
+
+// 更新分类按钮状态
+document.querySelectorAll('.category-tab').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.category === category);
+});
+
+// 重新渲染菜品网格
+renderFoodGrid();
+
+// 如果选择了分类，滚动到菜品区域
+if (category !== "全部") {
+    document.getElementById('foodGrid').scrollIntoView({ 
+        behavior: 'smooth', 
+        block: 'start' 
+    });
+}
+}
+
+// 随机选择食品
+function randomSelectFood() {
+const filteredFoods = getFilteredFoods();
+
+if (filteredFoods.length === 0) {
+    alert("当前筛选条件下没有可用菜品，请调整筛选条件！");
+    return;
+}
+
+// 随机选择一个食品
+const randomIndex = Math.floor(Math.random() * filteredFoods.length);
+selectedFood = filteredFoods[randomIndex];
+
+// 更新已选择的不同菜品数
+selectedFoodIds.add(selectedFood.id);
+document.getElementById('uniqueSelected').textContent = selectedFoodIds.size;
+
+// 更新结果框内容
+updateResultBox(selectedFood);
+    
+// 添加到历史记录
+addToHistory(selectedFood);
+    
+// 更新点击计数
+clickCount++;
+updateClickCount();
+
+// 重新渲染菜品网格以更新选中状态
+renderFoodGrid();
+}
+
+// 更新结果框
+function updateResultBox(food) {
+const resultFood = document.getElementById('resultFood');
+const resultDesc = document.getElementById('resultDesc');
+
+// 添加动画效果
+resultFood.style.animation = 'highlight 0.5s ease';
+resultDesc.style.animation = 'fadeIn 0.5s ease';
+
+// 更新内容
+resultFood.innerHTML = `${food.icon} ${food.name}`;
+resultDesc.textContent = `${food.desc} (${food.category})`;
+
+// 移除动画类以便下次触发
+setTimeout(() => {
+    resultFood.style.animation = '';
+    resultDesc.style.animation = '';
+}, 500);
+}
+
+        // 添加到历史记录
+        function addToHistory(food) {
+            // 避免重复添加相同食品
+            if (history.length > 0 && history[0].id === food.id) {
+                return;
+            }
+            
+            // 添加到历史记录开头
+            history.unshift(food);
+            
+            // 只保留最近10条记录
+            if (history.length > 10) {
+                history = history.slice(0, 10);
+            }
+            
+            // 更新历史记录显示
+            updateHistoryDisplay();
+        }
+
+        // 更新历史记录显示
+        function updateHistoryDisplay() {
+            const historyGrid = document.getElementById('historyGrid');
+            historyGrid.innerHTML = '';
+            
+            history.forEach(food => {
+                const historyItem = document.createElement('div');
+                historyItem.className = 'history-item';
+                historyItem.innerHTML = `${food.icon} ${food.name}`;
+                historyGrid.appendChild(historyItem);
+            });
+        }
+
+        // 更新点击计数
+        function updateClickCount() {
+            document.getElementById('selectedCount').textContent = clickCount;
+            document.getElementById('count').textContent = clickCount;
+        }
+
+        // 重置选择
+        function resetSelection() {
+            selectedFood = null;
+            history = [];
+            selectedFoodIds.clear();
+            
+            // 重置统计信息
+            document.getElementById('uniqueSelected').textContent = "0";
+            document.getElementById('selectedCount').textContent = "0";
+            
+            // 重置结果框
+            const resultFood = document.getElementById('resultFood');
+            const resultDesc = document.getElementById('resultDesc');
+            
+            resultFood.innerHTML = '<div class="result-placeholder">点击"随机点菜"开始选择</div>';
+            resultDesc.textContent = '随机选择一道美味的菜肴，解决您的选择困难症';
+            
+            // 重置分类和搜索
+            currentCategory = "全部";
+            searchTerm = "";
+            document.getElementById('searchInput').value = "";
+            
+            // 更新分类按钮状态
+            document.querySelectorAll('.category-tab').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.category === "全部");
+            });
+            
+            // 重新渲染菜品网格
+            renderFoodGrid();
+            
+            // 清空历史记录
+            updateHistoryDisplay();
+            
+            // 滚动到顶部
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // 添加事件监听器
+        document.getElementById('randomBtn').addEventListener('click', randomSelectFood);
+        document.getElementById('resetBtn').addEventListener('click', resetSelection);
+
+        // 页面加载完成后初始化
+        document.addEventListener('DOMContentLoaded', initPage);
+
+        // 添加键盘快捷键支持
+        document.addEventListener('keydown', (event) => {
+            // 空格键随机选择
+            if (event.code === 'Space') {
+                event.preventDefault();
+                randomSelectFood();
+            }
+            // R键重置
+            if (event.code === 'KeyR' && (event.ctrlKey || event.metaKey)) {
+                event.preventDefault();
+                resetSelection();
+            }
+        });
+
+        // 添加点击菜品卡片直接选择的功能
+        document.addEventListener('click', (event) => {
+            const foodCard = event.target.closest('.food-card');
+            if (foodCard && !foodCard.classList.contains('selected')) {
+                const foodId = parseInt(foodCard.dataset.id);
+                const food = foodDatabase.find(f => f.id === foodId);
+                if (food) {
+                    // 移除之前选中的卡片
+                    document.querySelectorAll('.food-card.selected').forEach(card => {
+                        card.classList.remove('selected');
+                    });
+                    
+                    // 选中当前卡片
+                    foodCard.classList.add('selected');
+                    
+                    // 更新选中菜品
+                    selectedFood = food;
+                    
+                    // 更新已选择的不同菜品数
+                    selectedFoodIds.add(selectedFood.id);
+                    document.getElementById('uniqueSelected').textContent = selectedFoodIds.size;
+                    
+                    // 更新结果框内容
+                    updateResultBox(selectedFood);
+                    
+                    // 添加到历史记录
+                    addToHistory(selectedFood);
+                    
+                    // 更新点击计数
+                    clickCount++;
+                    updateClickCount();
+                }
+            }
+        });
+
+        // 添加分类标签点击效果和搜索功能
+        document.getElementById('searchInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                randomSelectFood();
+            }
+        });
+
+        // 添加页面加载时的动画效果
+        window.addEventListener('load', function() {
+            setTimeout(() => {
+                document.querySelector('.container').style.opacity = '1';
+                document.querySelector('.container').style.transform = 'translateY(0)';
+            }, 100);
+        });
+
+        // 初始化页面样式
+        document.querySelector('.container').style.opacity = '0';
+        document.querySelector('.container').style.transform = 'translateY(20px)';
+        document.querySelector('.container').style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    </script>
+</body>
+</html>
+
